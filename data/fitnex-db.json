@@ -1,0 +1,1886 @@
+{
+  "brand": {
+    "id": "gym_fitnex_pro_01",
+    "businessName": "FITNEX PRO",
+    "tagline": "BUILD YOUR STRONGEST SELF.",
+    "accentColor": "#C6FF45",
+    "contactEmail": "concierge@fitnexpro.com",
+    "contactPhone": "+1 (212) 555-0194",
+    "address": "420 Hudson Yards Plaza, New York, NY 10001",
+    "instagramUrl": "https://instagram.com/fitnexpro",
+    "youtubeUrl": "https://youtube.com/@fitnexpro",
+    "defaultCurrency": "USD",
+    "taxRatePercent": 8.5
+  },
+  "branches": [
+    {
+      "id": "br_manhattan",
+      "gymId": "gym_fitnex_pro_01",
+      "name": "Manhattan Flagship",
+      "city": "New York, NY",
+      "address": "420 Hudson Yards Plaza, New York, NY 10001",
+      "phone": "+1 (212) 555-0194",
+      "managerName": "Elena Rostova",
+      "hours": "05:00 – 23:00 Daily",
+      "maxCapacity": 140,
+      "currentOccupancy": 59,
+      "monthlyRevenueUsd": 24850,
+      "activeMembers": 312
+    },
+    {
+      "id": "br_austin",
+      "gymId": "gym_fitnex_pro_01",
+      "name": "Austin South Congress",
+      "city": "Austin, TX",
+      "address": "1410 S Congress Ave, Austin, TX 78704",
+      "phone": "+1 (512) 555-0148",
+      "managerName": "Devon Brooks",
+      "hours": "05:00 – 22:30 Daily",
+      "maxCapacity": 110,
+      "currentOccupancy": 41,
+      "monthlyRevenueUsd": 16420,
+      "activeMembers": 218
+    },
+    {
+      "id": "br_bengaluru",
+      "gymId": "gym_fitnex_pro_01",
+      "name": "Bengaluru Indiranagar",
+      "city": "Bengaluru, IN",
+      "address": "100 Feet Road, HAL 2nd Stage, Indiranagar 560038",
+      "phone": "+91 80 4123 9800",
+      "managerName": "Rohan Deshmukh",
+      "hours": "05:30 – 22:30 Daily",
+      "maxCapacity": 120,
+      "currentOccupancy": 47,
+      "monthlyRevenueUsd": 11980,
+      "activeMembers": 194
+    }
+  ],
+  "users": [
+    {
+      "id": "usr_superadmin",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "role": "SUPER_ADMIN",
+      "name": "Victor Sterling",
+      "email": "superadmin@fitnexpro.com",
+      "phone": "+1 212 555 0100",
+      "memberCode": "FNX-SA-001",
+      "referralCode": "FITNEXSA01",
+      "loyaltyPoints": 2400,
+      "salaryMonthlyUsd": 11500,
+      "streakDays": 22,
+      "lastVisitDate": "2026-12-05",
+      "createdAt": "2025-01-10T09:00:00Z",
+      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+    },
+    {
+      "id": "usr_owner",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "role": "GYM_OWNER",
+      "name": "Claire Vance",
+      "email": "owner@fitnexpro.com",
+      "phone": "+1 212 555 0101",
+      "memberCode": "FNX-OWN-002",
+      "referralCode": "CLAIREPRO",
+      "loyaltyPoints": 1850,
+      "salaryMonthlyUsd": 9800,
+      "streakDays": 19,
+      "lastVisitDate": "2026-12-05",
+      "createdAt": "2025-01-12T09:00:00Z",
+      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+    },
+    {
+      "id": "usr_reception",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "role": "RECEPTIONIST",
+      "name": "Maya Patel",
+      "email": "desk@fitnexpro.com",
+      "phone": "+1 212 555 0112",
+      "memberCode": "FNX-REC-005",
+      "referralCode": "MAYADESK",
+      "loyaltyPoints": 420,
+      "salaryMonthlyUsd": 3800,
+      "streakDays": 12,
+      "lastVisitDate": "2026-12-05",
+      "createdAt": "2025-03-04T09:00:00Z",
+      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+    },
+    {
+      "id": "usr_trainer_1",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "role": "TRAINER",
+      "name": "Marcus Cole",
+      "email": "marcus@fitnexpro.com",
+      "phone": "+1 212 555 0121",
+      "memberCode": "FNX-TRN-011",
+      "referralCode": "COACHMARCUS",
+      "loyaltyPoints": 980,
+      "specializations": [
+        "Strength & Hypertrophy",
+        "Olympic Lifting",
+        "Athletic Conditioning"
+      ],
+      "certifications": [
+        "NSCA-CSCS",
+        "USAW Level 2",
+        "FMS Certified"
+      ],
+      "experienceYears": 11,
+      "rating": 4.96,
+      "hourlyRateUsd": 25,
+      "commissionRatePercent": 35,
+      "salaryMonthlyUsd": 4600,
+      "streakDays": 34,
+      "lastVisitDate": "2026-12-05",
+      "createdAt": "2025-02-01T08:00:00Z",
+      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+    },
+    {
+      "id": "usr_trainer_2",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "role": "TRAINER",
+      "name": "Priya Nair",
+      "email": "priya@fitnexpro.com",
+      "phone": "+1 212 555 0122",
+      "memberCode": "FNX-TRN-012",
+      "referralCode": "PRIYAFLOW",
+      "loyaltyPoints": 860,
+      "specializations": [
+        "Vinyasa Yoga",
+        "Mobility Architecture",
+        "Pre/Postnatal Recovery"
+      ],
+      "certifications": [
+        "E-RYT 500",
+        "FRCms Mobility Specialist"
+      ],
+      "experienceYears": 9,
+      "rating": 4.94,
+      "hourlyRateUsd": 25,
+      "commissionRatePercent": 35,
+      "salaryMonthlyUsd": 4200,
+      "streakDays": 28,
+      "lastVisitDate": "2026-12-05",
+      "createdAt": "2025-02-14T08:00:00Z",
+      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+    },
+    {
+      "id": "usr_trainer_3",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_austin",
+      "role": "TRAINER",
+      "name": "Dante Alvarez",
+      "email": "dante@fitnexpro.com",
+      "phone": "+1 512 555 0133",
+      "memberCode": "FNX-TRN-013",
+      "referralCode": "DANTEHIIT",
+      "loyaltyPoints": 740,
+      "specializations": [
+        "Metabolic HIIT",
+        "CrossFit Competition",
+        "Endurance"
+      ],
+      "certifications": [
+        "CF-L3",
+        "EXOS Performance Specialist"
+      ],
+      "experienceYears": 8,
+      "rating": 4.89,
+      "hourlyRateUsd": 25,
+      "commissionRatePercent": 30,
+      "salaryMonthlyUsd": 4100,
+      "streakDays": 17,
+      "lastVisitDate": "2026-12-04",
+      "createdAt": "2025-03-11T08:00:00Z",
+      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+    },
+    {
+      "id": "usr_trainer_4",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "role": "DIETITIAN",
+      "name": "Dr. Ananya Rao",
+      "email": "ananya@fitnexpro.com",
+      "phone": "+91 98450 22190",
+      "memberCode": "FNX-DTN-014",
+      "referralCode": "DRANANYA",
+      "loyaltyPoints": 610,
+      "specializations": [
+        "Sports Nutrition",
+        "Body Recomposition",
+        "Indian Macro Planning"
+      ],
+      "certifications": [
+        "RD CSSD",
+        "ISSN Sports Nutritionist"
+      ],
+      "experienceYears": 10,
+      "rating": 4.98,
+      "hourlyRateUsd": 30,
+      "commissionRatePercent": 40,
+      "salaryMonthlyUsd": 4400,
+      "streakDays": 14,
+      "lastVisitDate": "2026-12-05",
+      "createdAt": "2025-04-02T08:00:00Z",
+      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+    },
+    {
+      "id": "usr_member_1",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "role": "MEMBER",
+      "name": "Jordan Rivera",
+      "email": "member@fitnexpro.com",
+      "phone": "+1 917 555 0188",
+      "memberCode": "FNX-MEM-1042",
+      "referralCode": "JORDAN20",
+      "loyaltyPoints": 680,
+      "emergencyContact": "Sofia Rivera (+1 917 555 0199)",
+      "medicalNotes": "Cleared for high-intensity strength & conditioning.",
+      "streakDays": 11,
+      "lastVisitDate": "2026-12-05",
+      "createdAt": "2025-09-10T10:15:00Z",
+      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+    },
+    {
+      "id": "usr_member_2",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "role": "MEMBER",
+      "name": "Hannah Lindqvist",
+      "email": "hannah.l@example.com",
+      "phone": "+1 646 555 0171",
+      "memberCode": "FNX-MEM-1043",
+      "referralCode": "HANNAH15",
+      "loyaltyPoints": 920,
+      "streakDays": 6,
+      "lastVisitDate": "2026-12-04",
+      "createdAt": "2025-08-22T14:20:00Z",
+      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+    },
+    {
+      "id": "usr_member_3",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_austin",
+      "role": "MEMBER",
+      "name": "Liam OConnor",
+      "email": "liam.oc@example.com",
+      "phone": "+1 512 555 0164",
+      "memberCode": "FNX-MEM-1044",
+      "referralCode": "LIAMFIT",
+      "loyaltyPoints": 310,
+      "streakDays": 0,
+      "lastVisitDate": "2026-11-12",
+      "createdAt": "2025-07-03T11:00:00Z",
+      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+    },
+    {
+      "id": "usr_member_4",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "role": "MEMBER",
+      "name": "Arjun Mehta",
+      "email": "arjun.mehta@example.com",
+      "phone": "+91 99001 44512",
+      "memberCode": "FNX-MEM-1045",
+      "referralCode": "ARJUNPRO",
+      "loyaltyPoints": 540,
+      "streakDays": 0,
+      "lastVisitDate": "2026-11-16",
+      "createdAt": "2025-10-01T09:30:00Z",
+      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+    },
+    {
+      "id": "usr_member_5",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "role": "MEMBER",
+      "name": "Chloe Park",
+      "email": "chloe.park@example.com",
+      "phone": "+1 212 555 0155",
+      "memberCode": "FNX-MEM-1046",
+      "referralCode": "CHLOEP",
+      "loyaltyPoints": 1240,
+      "streakDays": 0,
+      "lastVisitDate": "2026-11-08",
+      "createdAt": "2025-05-19T16:40:00Z",
+      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+    },
+    {
+      "id": "usr_f0539b43",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "role": "MEMBER",
+      "name": "Test Athlete",
+      "email": "autotest.mxaxygza@fitnexpro.test",
+      "phone": "+1-212-555-0144",
+      "memberCode": "FNX-MEM-1112",
+      "referralCode": "TESTA1112",
+      "loyaltyPoints": 195,
+      "streakDays": 1,
+      "lastVisitDate": "2026-12-05",
+      "createdAt": "2026-12-05T21:45:24.753Z",
+      "passwordHash": "f1b3a37f2d75a9959687510f53637335:37661ca7388fb2f942c23d8b45ebdb3995a867d606e2bc55c40a5a6f073847c0874f44e00d07a0816ce3b0124ad5a1662773b65867aa405089a601fc56c5e6ce"
+    },
+    {
+      "id": "usr_cd4a4a6c",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "role": "MEMBER",
+      "name": "Test Athlete",
+      "email": "autotest.mxaxz0mq@fitnexpro.test",
+      "phone": "+1-212-555-0144",
+      "memberCode": "FNX-MEM-1113",
+      "referralCode": "TESTA1113",
+      "loyaltyPoints": 195,
+      "streakDays": 2,
+      "lastVisitDate": "2026-12-05",
+      "createdAt": "2026-12-05T21:45:50.346Z",
+      "passwordHash": "8e65be465f2928bae6ed72cb6b0d0722:083a03aae8828856eec267c95a9e4162a7f7477710ad1bfe9266043d6e1fad10c7d46c644b3f4a8f2b22aa690b26ff40cd1d2b65b293f18e5320a35c595263b6"
+    }
+  ],
+  "plans": [
+    {
+      "id": "plan_starter",
+      "gymId": "gym_fitnex_pro_01",
+      "name": "Starter Membership",
+      "category": "Monthly",
+      "audience": "For self-guided strength & cardio athletes",
+      "priceUsd": 29,
+      "joiningFeeUsd": 15,
+      "durationDays": 30,
+      "ptSessionsIncluded": 0,
+      "crossBranchAccess": false,
+      "benefits": [
+        "Full access to home branch strength floor & cardio deck",
+        "Digital QR Membership ID & mobile check-in",
+        "Locker room, showers & filtered hydration",
+        "Initial body composition onboarding scan"
+      ],
+      "active": true
+    },
+    {
+      "id": "plan_standard",
+      "gymId": "gym_fitnex_pro_01",
+      "name": "Standard Membership",
+      "category": "Monthly",
+      "audience": "For members combining strength & studio classes",
+      "priceUsd": 49,
+      "joiningFeeUsd": 0,
+      "durationDays": 30,
+      "ptSessionsIncluded": 1,
+      "crossBranchAccess": false,
+      "benefits": [
+        "Unlimited group classes (HIIT, Yoga, Zumba, Pilates)",
+        "1 Personal Training assessment session per month",
+        "Workout & Indian/Global macro nutrition tracker",
+        "7-day complimentary freeze privilege per quarter"
+      ],
+      "active": true
+    },
+    {
+      "id": "plan_premium",
+      "gymId": "gym_fitnex_pro_01",
+      "name": "Premium Membership",
+      "category": "Monthly",
+      "audience": "For high-performance multi-club athletes",
+      "priceUsd": 79,
+      "joiningFeeUsd": 0,
+      "durationDays": 30,
+      "ptSessionsIncluded": 3,
+      "crossBranchAccess": true,
+      "featured": true,
+      "benefits": [
+        "All-access passport across every FITNEX PRO branch",
+        "3 Personal Training or Dietitian sessions monthly",
+        "AI Workout Generator & personalized macro planner",
+        "Priority class waitlist, recovery lounge & 2 guest passes"
+      ],
+      "active": true
+    },
+    {
+      "id": "plan_annual",
+      "gymId": "gym_fitnex_pro_01",
+      "name": "Annual Executive",
+      "category": "Annual",
+      "audience": "Best annual value — save $449/year",
+      "priceUsd": 499,
+      "joiningFeeUsd": 0,
+      "durationDays": 365,
+      "ptSessionsIncluded": 12,
+      "crossBranchAccess": true,
+      "benefits": [
+        "12 months all-branch VIP membership",
+        "12 Personal Training or Dietitian consults included",
+        "Dedicated private locker & unlimited freeze flexibility",
+        "Quarterly clinical body composition & performance review"
+      ],
+      "active": true
+    },
+    {
+      "id": "plan_student",
+      "gymId": "gym_fitnex_pro_01",
+      "name": "Student Athlete",
+      "category": "Student",
+      "audience": "For full-time university students with valid ID",
+      "priceUsd": 24,
+      "joiningFeeUsd": 0,
+      "durationDays": 30,
+      "ptSessionsIncluded": 0,
+      "crossBranchAccess": false,
+      "benefits": [
+        "Off-peak & weekend full gym + studio access",
+        "Digital workout library & PR tracker",
+        "Pause during academic breaks at zero fee"
+      ],
+      "active": true
+    },
+    {
+      "id": "plan_couple",
+      "gymId": "gym_fitnex_pro_01",
+      "name": "Couple Performance",
+      "category": "Couple",
+      "audience": "Two linked adult memberships under one invoice",
+      "priceUsd": 89,
+      "joiningFeeUsd": 0,
+      "durationDays": 30,
+      "ptSessionsIncluded": 2,
+      "crossBranchAccess": true,
+      "benefits": [
+        "Full Standard + Studio access for 2 members",
+        "2 shared Personal Training sessions monthly",
+        "Unified USD billing & shared loyalty pool"
+      ],
+      "active": true
+    }
+  ],
+  "memberships": [
+    {
+      "id": "mem_8ee7b725",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "userId": "usr_cd4a4a6c",
+      "userName": "Test Athlete",
+      "planId": "plan_starter",
+      "planName": "Starter Membership",
+      "status": "ACTIVE",
+      "startDate": "2026-12-05",
+      "endDate": "2027-01-04",
+      "pricePaidUsd": 47.74,
+      "autoRenew": true
+    },
+    {
+      "id": "mem_61681b7b",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "userId": "usr_f0539b43",
+      "userName": "Test Athlete",
+      "planId": "plan_starter",
+      "planName": "Starter Membership",
+      "status": "ACTIVE",
+      "startDate": "2026-12-05",
+      "endDate": "2027-01-04",
+      "pricePaidUsd": 47.74,
+      "autoRenew": true
+    },
+    {
+      "id": "mem_01",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "userId": "usr_member_1",
+      "userName": "Jordan Rivera",
+      "planId": "plan_premium",
+      "planName": "Premium Membership",
+      "status": "ACTIVE",
+      "startDate": "2026-11-15",
+      "endDate": "2026-12-15",
+      "pricePaidUsd": 79,
+      "autoRenew": true
+    },
+    {
+      "id": "mem_02",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "userId": "usr_member_2",
+      "userName": "Hannah Lindqvist",
+      "planId": "plan_annual",
+      "planName": "Annual Executive",
+      "status": "ACTIVE",
+      "startDate": "2026-08-22",
+      "endDate": "2027-08-22",
+      "pricePaidUsd": 499,
+      "autoRenew": true
+    },
+    {
+      "id": "mem_03",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_austin",
+      "userId": "usr_member_3",
+      "userName": "Liam OConnor",
+      "planId": "plan_standard",
+      "planName": "Standard Membership",
+      "status": "ACTIVE",
+      "startDate": "2026-11-10",
+      "endDate": "2026-12-10",
+      "pricePaidUsd": 49,
+      "autoRenew": false
+    },
+    {
+      "id": "mem_04",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "userId": "usr_member_4",
+      "userName": "Arjun Mehta",
+      "planId": "plan_premium",
+      "planName": "Premium Membership",
+      "status": "ACTIVE",
+      "startDate": "2026-11-05",
+      "endDate": "2026-12-06",
+      "pricePaidUsd": 79,
+      "autoRenew": true
+    },
+    {
+      "id": "mem_05",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "userId": "usr_member_5",
+      "userName": "Chloe Park",
+      "planId": "plan_starter",
+      "planName": "Starter Membership",
+      "status": "EXPIRED",
+      "startDate": "2026-10-01",
+      "endDate": "2026-11-01",
+      "pricePaidUsd": 29,
+      "autoRenew": false
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay_3d1748d5",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "invoiceNumber": "INV-2026-1016",
+      "userId": "usr_cd4a4a6c",
+      "userName": "Test Athlete",
+      "description": "Starter Membership (Monthly)",
+      "amountUsd": 44,
+      "taxUsd": 3.74,
+      "discountUsd": 0,
+      "totalUsd": 47.74,
+      "transactionCurrency": "INR",
+      "transactionAmount": 4010.16,
+      "exchangeRateToUsd": 0.011905,
+      "gateway": "RAZORPAY",
+      "status": "VERIFIED",
+      "createdAt": "2026-12-05T21:45:50.687Z"
+    },
+    {
+      "id": "pay_99285043",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "invoiceNumber": "INV-2026-1015",
+      "userId": "usr_f0539b43",
+      "userName": "Test Athlete",
+      "description": "Starter Membership (Monthly)",
+      "amountUsd": 44,
+      "taxUsd": 3.74,
+      "discountUsd": 0,
+      "totalUsd": 47.74,
+      "transactionCurrency": "INR",
+      "transactionAmount": 4010.16,
+      "exchangeRateToUsd": 0.011905,
+      "gateway": "RAZORPAY",
+      "status": "VERIFIED",
+      "createdAt": "2026-12-05T21:45:24.973Z"
+    },
+    {
+      "id": "pay_01",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "invoiceNumber": "INV-2026-1001",
+      "userId": "usr_member_1",
+      "userName": "Jordan Rivera",
+      "description": "Premium Membership — Monthly Renewal",
+      "amountUsd": 79,
+      "taxUsd": 6.72,
+      "discountUsd": 0,
+      "totalUsd": 85.72,
+      "transactionCurrency": "USD",
+      "transactionAmount": 85.72,
+      "exchangeRateToUsd": 1,
+      "gateway": "STRIPE",
+      "status": "VERIFIED",
+      "createdAt": "2026-12-01T10:12:00Z"
+    },
+    {
+      "id": "pay_02",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "invoiceNumber": "INV-2026-1002",
+      "userId": "usr_member_2",
+      "userName": "Hannah Lindqvist",
+      "description": "Annual Executive Membership",
+      "amountUsd": 499,
+      "taxUsd": 42.42,
+      "discountUsd": 0,
+      "totalUsd": 541.42,
+      "transactionCurrency": "USD",
+      "transactionAmount": 541.42,
+      "exchangeRateToUsd": 1,
+      "gateway": "STRIPE",
+      "status": "VERIFIED",
+      "createdAt": "2026-12-02T14:30:00Z"
+    },
+    {
+      "id": "pay_03",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "invoiceNumber": "INV-2026-1003",
+      "userId": "usr_member_4",
+      "userName": "Arjun Mehta",
+      "description": "Premium Membership + Dietitian Consultation (Razorpay UPI)",
+      "amountUsd": 109,
+      "taxUsd": 9.27,
+      "discountUsd": 0,
+      "totalUsd": 118.27,
+      "transactionCurrency": "INR",
+      "transactionAmount": 9934.68,
+      "exchangeRateToUsd": 0.011905,
+      "gateway": "RAZORPAY",
+      "status": "VERIFIED",
+      "createdAt": "2026-12-03T08:45:00Z"
+    },
+    {
+      "id": "pay_04",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_austin",
+      "invoiceNumber": "INV-2026-1004",
+      "userId": "usr_member_3",
+      "userName": "Liam OConnor",
+      "description": "Standard Membership + 2 PT Sessions",
+      "amountUsd": 99,
+      "taxUsd": 8.42,
+      "discountUsd": 10,
+      "totalUsd": 97.42,
+      "transactionCurrency": "USD",
+      "transactionAmount": 97.42,
+      "exchangeRateToUsd": 1,
+      "gateway": "PAYPAL",
+      "status": "VERIFIED",
+      "couponCode": "WELCOME10",
+      "createdAt": "2026-12-04T16:20:00Z"
+    },
+    {
+      "id": "pay_05",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "invoiceNumber": "INV-2026-1005",
+      "userId": "usr_member_5",
+      "userName": "Chloe Park",
+      "description": "Starter Membership Renewal — Outstanding",
+      "amountUsd": 29,
+      "taxUsd": 2.47,
+      "discountUsd": 0,
+      "totalUsd": 31.47,
+      "transactionCurrency": "USD",
+      "transactionAmount": 31.47,
+      "exchangeRateToUsd": 1,
+      "gateway": "STRIPE",
+      "status": "PENDING",
+      "createdAt": "2026-12-05T07:00:00Z"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "apt_a06a4aa8",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "memberId": "usr_cd4a4a6c",
+      "memberName": "Test Athlete",
+      "trainerId": "usr_trainer_1",
+      "trainerName": "Marcus Cole",
+      "category": "Personal Training",
+      "date": "2026-12-28",
+      "timeSlot": "15:00",
+      "feeUsd": 25,
+      "status": "CANCELLED",
+      "notes": "Automated double-booking test",
+      "createdAt": "2026-12-05T21:45:50.692Z"
+    },
+    {
+      "id": "apt_6369a4b1",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "memberId": "usr_f0539b43",
+      "memberName": "Test Athlete",
+      "trainerId": "usr_trainer_1",
+      "trainerName": "Marcus Cole",
+      "category": "Personal Training",
+      "date": "2026-12-28",
+      "timeSlot": "15:00",
+      "feeUsd": 25,
+      "status": "CANCELLED",
+      "notes": "Automated double-booking test",
+      "createdAt": "2026-12-05T21:45:24.979Z"
+    },
+    {
+      "id": "apt_01",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "memberId": "usr_member_1",
+      "memberName": "Jordan Rivera",
+      "trainerId": "usr_trainer_1",
+      "trainerName": "Marcus Cole",
+      "category": "Personal Training",
+      "date": "2026-12-06",
+      "timeSlot": "09:00",
+      "feeUsd": 25,
+      "status": "CONFIRMED",
+      "notes": "Deadlift bar path & posterior chain progression",
+      "createdAt": "2026-12-04T12:00:00Z"
+    },
+    {
+      "id": "apt_02",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "memberId": "usr_member_2",
+      "memberName": "Hannah Lindqvist",
+      "trainerId": "usr_trainer_2",
+      "trainerName": "Priya Nair",
+      "category": "Yoga",
+      "date": "2026-12-06",
+      "timeSlot": "11:00",
+      "feeUsd": 25,
+      "status": "CONFIRMED",
+      "notes": "Thoracic mobility and shoulder opening flow",
+      "createdAt": "2026-12-04T15:10:00Z"
+    },
+    {
+      "id": "apt_03",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "memberId": "usr_member_4",
+      "memberName": "Arjun Mehta",
+      "trainerId": "usr_trainer_4",
+      "trainerName": "Dr. Ananya Rao",
+      "category": "Dietitian Consultation",
+      "date": "2026-12-05",
+      "timeSlot": "16:00",
+      "feeUsd": 30,
+      "status": "PENDING_APPROVAL",
+      "notes": "High-protein vegetarian Indian cut plan review",
+      "createdAt": "2026-12-05T06:30:00Z"
+    },
+    {
+      "id": "apt_04",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_austin",
+      "memberId": "usr_member_3",
+      "memberName": "Liam OConnor",
+      "trainerId": "usr_trainer_3",
+      "trainerName": "Dante Alvarez",
+      "category": "Body Assessment",
+      "date": "2026-12-05",
+      "timeSlot": "14:00",
+      "feeUsd": 25,
+      "status": "CONFIRMED",
+      "notes": "Quarterly DEXA / caliper & VO2 check-in",
+      "createdAt": "2026-12-03T18:00:00Z"
+    }
+  ],
+  "classes": [
+    {
+      "id": "cls_4df5f526",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "title": "Metabolic Conditioning mxaxz0mq",
+      "category": "HIIT",
+      "instructorId": "usr_trainer_1",
+      "instructorName": "Marcus Cole",
+      "dayOfWeek": "Thu",
+      "time": "17:30",
+      "durationMin": 45,
+      "studioRoom": "Performance Turf",
+      "capacity": 18,
+      "enrolledUserIds": [],
+      "waitlistUserIds": []
+    },
+    {
+      "id": "cls_c41c5274",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "title": "Metabolic Conditioning mxaxygza",
+      "category": "HIIT",
+      "instructorId": "usr_trainer_1",
+      "instructorName": "Marcus Cole",
+      "dayOfWeek": "Thu",
+      "time": "17:30",
+      "durationMin": 45,
+      "studioRoom": "Performance Turf",
+      "capacity": 18,
+      "enrolledUserIds": [
+        "usr_cd4a4a6c"
+      ],
+      "waitlistUserIds": []
+    },
+    {
+      "id": "cls_01",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "title": "Metabolic Engine HIIT",
+      "category": "HIIT",
+      "instructorId": "usr_trainer_1",
+      "instructorName": "Marcus Cole",
+      "dayOfWeek": "Mon",
+      "time": "07:00",
+      "durationMin": 45,
+      "studioRoom": "Performance Bay A",
+      "capacity": 16,
+      "enrolledUserIds": [
+        "usr_member_1",
+        "usr_member_2",
+        "usr_f0539b43"
+      ],
+      "waitlistUserIds": []
+    },
+    {
+      "id": "cls_02",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "title": "Architectural Vinyasa & Mobility",
+      "category": "Yoga",
+      "instructorId": "usr_trainer_2",
+      "instructorName": "Priya Nair",
+      "dayOfWeek": "Tue",
+      "time": "08:30",
+      "durationMin": 60,
+      "studioRoom": "Oak Sanctuary Studio",
+      "capacity": 14,
+      "enrolledUserIds": [
+        "usr_member_2"
+      ],
+      "waitlistUserIds": []
+    },
+    {
+      "id": "cls_03",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_austin",
+      "branchName": "Austin South Congress",
+      "title": "Barbell Strength Foundations",
+      "category": "Strength Training",
+      "instructorId": "usr_trainer_3",
+      "instructorName": "Dante Alvarez",
+      "dayOfWeek": "Wed",
+      "time": "17:30",
+      "durationMin": 55,
+      "studioRoom": "Iron Platform Floor",
+      "capacity": 12,
+      "enrolledUserIds": [
+        "usr_member_3"
+      ],
+      "waitlistUserIds": []
+    },
+    {
+      "id": "cls_04",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "title": "Hyrox & Sled Conditioning",
+      "category": "CrossFit",
+      "instructorId": "usr_trainer_1",
+      "instructorName": "Marcus Cole",
+      "dayOfWeek": "Thu",
+      "time": "18:00",
+      "durationMin": 50,
+      "studioRoom": "Performance Bay A",
+      "capacity": 18,
+      "enrolledUserIds": [
+        "usr_member_1"
+      ],
+      "waitlistUserIds": []
+    },
+    {
+      "id": "cls_05",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "branchName": "Bengaluru Indiranagar",
+      "title": "Rhythm Cardio Zumba",
+      "category": "Zumba",
+      "instructorId": "usr_trainer_2",
+      "instructorName": "Priya Nair",
+      "dayOfWeek": "Fri",
+      "time": "18:30",
+      "durationMin": 50,
+      "studioRoom": "Studio B",
+      "capacity": 20,
+      "enrolledUserIds": [
+        "usr_member_4"
+      ],
+      "waitlistUserIds": []
+    },
+    {
+      "id": "cls_06",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "title": "Core Precision Pilates",
+      "category": "Pilates",
+      "instructorId": "usr_trainer_2",
+      "instructorName": "Priya Nair",
+      "dayOfWeek": "Sat",
+      "time": "10:00",
+      "durationMin": 55,
+      "studioRoom": "Oak Sanctuary Studio",
+      "capacity": 12,
+      "enrolledUserIds": [
+        "usr_member_1",
+        "usr_member_2"
+      ],
+      "waitlistUserIds": []
+    },
+    {
+      "id": "cls_07",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_austin",
+      "branchName": "Austin South Congress",
+      "title": "Breathwork & Recovery Meditation",
+      "category": "Meditation",
+      "instructorId": "usr_trainer_4",
+      "instructorName": "Dr. Ananya Rao",
+      "dayOfWeek": "Sun",
+      "time": "09:30",
+      "durationMin": 45,
+      "studioRoom": "Recovery Lounge",
+      "capacity": 15,
+      "enrolledUserIds": [],
+      "waitlistUserIds": []
+    }
+  ],
+  "attendance": [
+    {
+      "id": "att_271b7f84",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "userId": "usr_cd4a4a6c",
+      "userName": "Test Athlete",
+      "memberCode": "FNX-MEM-1113",
+      "role": "MEMBER",
+      "method": "QR_SCAN",
+      "checkInTime": "2026-12-05T21:45:50.707Z",
+      "membershipValid": true
+    },
+    {
+      "id": "att_01",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "userId": "usr_member_1",
+      "userName": "Jordan Rivera",
+      "memberCode": "FNX-MEM-1042",
+      "role": "MEMBER",
+      "method": "QR_SCAN",
+      "checkInTime": "2026-12-05T07:14:00Z",
+      "checkOutTime": "2026-12-05T08:32:00Z",
+      "membershipValid": true
+    },
+    {
+      "id": "att_02",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "userId": "usr_member_2",
+      "userName": "Hannah Lindqvist",
+      "memberCode": "FNX-MEM-1043",
+      "role": "MEMBER",
+      "method": "QR_SCAN",
+      "checkInTime": "2026-12-05T09:05:00Z",
+      "membershipValid": true
+    },
+    {
+      "id": "att_03",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "userId": "usr_trainer_1",
+      "userName": "Marcus Cole",
+      "memberCode": "FNX-TRN-011",
+      "role": "TRAINER",
+      "method": "RFID",
+      "checkInTime": "2026-12-05T06:40:00Z",
+      "membershipValid": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex_01",
+      "name": "Conventional Barbell Deadlift",
+      "category": "Strength",
+      "muscleGroup": "Posterior Chain / Glutes / Back",
+      "equipment": "Olympic Barbell",
+      "defaultSets": 4,
+      "defaultReps": "5",
+      "restSeconds": 150,
+      "coachingCue": "Brace lats tightly, wedge hips, push the floor away vertically."
+    },
+    {
+      "id": "ex_02",
+      "name": "Incline Dumbbell Press",
+      "category": "Hypertrophy",
+      "muscleGroup": "Upper Chest / Anterior Delts",
+      "equipment": "Dumbbells & 30° Bench",
+      "defaultSets": 4,
+      "defaultReps": "8–10",
+      "restSeconds": 90,
+      "coachingCue": "Control 3-second eccentric, drive elbows at 45 degrees."
+    },
+    {
+      "id": "ex_03",
+      "name": "Bulgarian Split Squat",
+      "category": "Hypertrophy",
+      "muscleGroup": "Quads / Glutes",
+      "equipment": "Kettlebells / Bench",
+      "defaultSets": 3,
+      "defaultReps": "10 / leg",
+      "restSeconds": 75,
+      "coachingCue": "Slight forward torso lean, track front knee over mid-foot."
+    },
+    {
+      "id": "ex_04",
+      "name": "Weighted Pull-Up",
+      "category": "Strength",
+      "muscleGroup": "Lats / Upper Back / Biceps",
+      "equipment": "Pull-Up Rig & Dip Belt",
+      "defaultSets": 4,
+      "defaultReps": "6–8",
+      "restSeconds": 120,
+      "coachingCue": "Full dead hang start, pull chest toward bar without kipping."
+    },
+    {
+      "id": "ex_05",
+      "name": "Prowler Sled Push",
+      "category": "Conditioning",
+      "muscleGroup": "Full Body / Metabolic",
+      "equipment": "Turf Sled",
+      "defaultSets": 6,
+      "defaultReps": "25m sprint",
+      "restSeconds": 60,
+      "coachingCue": "Maintain 45-degree drive angle and crisp triple extension."
+    },
+    {
+      "id": "ex_06",
+      "name": "Hanging Leg Raise",
+      "category": "Core",
+      "muscleGroup": "Rectus Abdominis / Hip Flexors",
+      "equipment": "Pull-Up Bar",
+      "defaultSets": 3,
+      "defaultReps": "12–15",
+      "restSeconds": 60,
+      "coachingCue": "Posteriorly tilt pelvis at top; eliminate momentum swing."
+    }
+  ],
+  "workoutPlans": [
+    {
+      "id": "wp_01",
+      "gymId": "gym_fitnex_pro_01",
+      "memberId": "usr_member_1",
+      "trainerId": "usr_trainer_1",
+      "trainerName": "Marcus Cole",
+      "title": "8-Week Strength & Athletic Recomposition",
+      "goal": "Muscle Building",
+      "weeklyDays": [
+        {
+          "day": "Day 1 — Lower Strength",
+          "focus": "Posterior Chain & Quad Power",
+          "exercises": [
+            {
+              "name": "Conventional Barbell Deadlift",
+              "sets": 4,
+              "reps": "5",
+              "weightKg": 130,
+              "restSec": 150,
+              "completed": true
+            },
+            {
+              "name": "Bulgarian Split Squat",
+              "sets": 3,
+              "reps": "10/leg",
+              "weightKg": 24,
+              "restSec": 75,
+              "completed": true
+            },
+            {
+              "name": "Prowler Sled Push",
+              "sets": 5,
+              "reps": "25m",
+              "weightKg": 90,
+              "restSec": 60,
+              "completed": false
+            }
+          ]
+        },
+        {
+          "day": "Day 2 — Upper Push & Pull",
+          "focus": "Hypertrophy & Pressing Stability",
+          "exercises": [
+            {
+              "name": "Incline Dumbbell Press",
+              "sets": 4,
+              "reps": "8–10",
+              "weightKg": 32,
+              "restSec": 90,
+              "completed": false
+            },
+            {
+              "name": "Weighted Pull-Up",
+              "sets": 4,
+              "reps": "6–8",
+              "weightKg": 12,
+              "restSec": 120,
+              "completed": false
+            },
+            {
+              "name": "Hanging Leg Raise",
+              "sets": 3,
+              "reps": "15",
+              "weightKg": 0,
+              "restSec": 60,
+              "completed": false
+            }
+          ]
+        }
+      ],
+      "updatedAt": "2026-12-03T10:00:00Z"
+    }
+  ],
+  "foods": [
+    {
+      "id": "fd_01",
+      "name": "Grilled Atlantic Salmon & Quinoa Bowl",
+      "cuisine": "International",
+      "dietType": "Non-Vegetarian",
+      "serving": "1 bowl (380g)",
+      "calories": 560,
+      "proteinG": 42,
+      "carbsG": 44,
+      "fatG": 22
+    },
+    {
+      "id": "fd_02",
+      "name": "Tandoori Paneer Tikka & Mint Chutney",
+      "cuisine": "Indian",
+      "dietType": "Vegetarian",
+      "serving": "200g grilled",
+      "calories": 390,
+      "proteinG": 28,
+      "carbsG": 12,
+      "fatG": 24
+    },
+    {
+      "id": "fd_03",
+      "name": "Moong Dal Chilla with Greek Yogurt",
+      "cuisine": "Indian",
+      "dietType": "Vegetarian",
+      "serving": "2 chillas + 100g curd",
+      "calories": 340,
+      "proteinG": 22,
+      "carbsG": 42,
+      "fatG": 8
+    },
+    {
+      "id": "fd_04",
+      "name": "Masala Chicken Breast & Brown Basmati",
+      "cuisine": "Indian",
+      "dietType": "Non-Vegetarian",
+      "serving": "180g chicken + 150g rice",
+      "calories": 495,
+      "proteinG": 46,
+      "carbsG": 48,
+      "fatG": 11
+    },
+    {
+      "id": "fd_05",
+      "name": "Whey Isolate & Berry Recovery Shake",
+      "cuisine": "International",
+      "dietType": "Vegetarian",
+      "serving": "1 scoop + almond milk",
+      "calories": 210,
+      "proteinG": 30,
+      "carbsG": 14,
+      "fatG": 3
+    },
+    {
+      "id": "fd_06",
+      "name": "Soya Chunks Bhurji & Whole Wheat Roti",
+      "cuisine": "Indian",
+      "dietType": "Vegan",
+      "serving": "60g dry soya + 2 rotis",
+      "calories": 440,
+      "proteinG": 36,
+      "carbsG": 54,
+      "fatG": 6
+    }
+  ],
+  "nutritionLogs": [
+    {
+      "id": "nut_01",
+      "gymId": "gym_fitnex_pro_01",
+      "userId": "usr_member_1",
+      "date": "2026-12-05",
+      "mealSlot": "Breakfast",
+      "foodName": "Moong Dal Chilla with Greek Yogurt",
+      "calories": 340,
+      "proteinG": 22,
+      "carbsG": 42,
+      "fatG": 8,
+      "waterLiters": 1
+    },
+    {
+      "id": "nut_02",
+      "gymId": "gym_fitnex_pro_01",
+      "userId": "usr_member_1",
+      "date": "2026-12-05",
+      "mealSlot": "Lunch",
+      "foodName": "Grilled Atlantic Salmon & Quinoa Bowl",
+      "calories": 560,
+      "proteinG": 42,
+      "carbsG": 44,
+      "fatG": 22,
+      "waterLiters": 1.5
+    }
+  ],
+  "assessments": [
+    {
+      "id": "asm_01",
+      "gymId": "gym_fitnex_pro_01",
+      "userId": "usr_member_1",
+      "assessedBy": "Marcus Cole",
+      "date": "2026-09-15",
+      "weightKg": 82.4,
+      "heightCm": 179,
+      "bmi": 25.7,
+      "bodyFatPercent": 18.8,
+      "muscleMassKg": 38.2,
+      "chestCm": 101,
+      "waistCm": 86,
+      "hipCm": 99,
+      "armsCm": 36.5,
+      "thighsCm": 58,
+      "notes": "Initial baseline DEXA & tape assessment."
+    },
+    {
+      "id": "asm_02",
+      "gymId": "gym_fitnex_pro_01",
+      "userId": "usr_member_1",
+      "assessedBy": "Marcus Cole",
+      "date": "2026-10-20",
+      "weightKg": 80.6,
+      "heightCm": 179,
+      "bmi": 25.2,
+      "bodyFatPercent": 16.9,
+      "muscleMassKg": 39.1,
+      "chestCm": 102.5,
+      "waistCm": 83.5,
+      "hipCm": 98,
+      "armsCm": 37.2,
+      "thighsCm": 58.6,
+      "notes": "Strong lean mass gain while dropping 1.9% body fat."
+    },
+    {
+      "id": "asm_03",
+      "gymId": "gym_fitnex_pro_01",
+      "userId": "usr_member_1",
+      "assessedBy": "Marcus Cole",
+      "date": "2026-11-28",
+      "weightKg": 79.4,
+      "heightCm": 179,
+      "bmi": 24.8,
+      "bodyFatPercent": 14.8,
+      "muscleMassKg": 40.3,
+      "chestCm": 104,
+      "waistCm": 81,
+      "hipCm": 97.5,
+      "armsCm": 38.1,
+      "thighsCm": 59.2,
+      "notes": "Hit target athletic composition; advancing to strength cycle."
+    }
+  ],
+  "leads": [
+    {
+      "id": "ld_20b149c8",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "name": "Auto Test Prospect",
+      "email": "prospect.mxaxz0mq@example.com",
+      "phone": "+1-212-555-0199",
+      "source": "Free Trial",
+      "goal": "Strength & Hypertrophy",
+      "stage": "Free Trial",
+      "assignedTo": "Maya Patel",
+      "followUpDate": "2026-12-06",
+      "createdAt": "2026-12-05T21:45:50.338Z"
+    },
+    {
+      "id": "ld_8f1cf45f",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "name": "Auto Test Prospect",
+      "email": "prospect.mxaxygza@example.com",
+      "phone": "+1-212-555-0199",
+      "source": "Free Trial",
+      "goal": "Strength & Hypertrophy",
+      "stage": "Free Trial",
+      "assignedTo": "Maya Patel",
+      "followUpDate": "2026-12-06",
+      "createdAt": "2026-12-05T21:45:24.745Z"
+    },
+    {
+      "id": "ld_01",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "name": "Devon Mercer",
+      "email": "devon.mercer@example.com",
+      "phone": "+1 917 555 0141",
+      "source": "Free Trial",
+      "goal": "Strength & Fat Loss",
+      "stage": "Free Trial",
+      "assignedTo": "Maya Patel",
+      "followUpDate": "2026-12-06",
+      "notes": "Loved the Hudson Yards turf bay; comparing Premium vs Annual.",
+      "createdAt": "2026-12-03T11:20:00Z"
+    },
+    {
+      "id": "ld_02",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "name": "Nadia Al-Mansoor",
+      "email": "nadia.m@example.com",
+      "phone": "+1 646 555 0182",
+      "source": "Instagram",
+      "goal": "Yoga & Mobility",
+      "stage": "Gym Visit Scheduled",
+      "assignedTo": "Maya Patel",
+      "followUpDate": "2026-12-06",
+      "notes": "Booked tour with Priya Nair at 10:00 AM.",
+      "createdAt": "2026-12-04T09:15:00Z"
+    },
+    {
+      "id": "ld_03",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_austin",
+      "name": "Carlos Mendoza",
+      "email": "carlos.m@example.com",
+      "phone": "+1 512 555 0197",
+      "source": "WhatsApp",
+      "goal": "Personal Training",
+      "stage": "Contacted",
+      "assignedTo": "Devon Brooks",
+      "followUpDate": "2026-12-07",
+      "createdAt": "2026-12-04T17:40:00Z"
+    },
+    {
+      "id": "ld_04",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "name": "Siddharth Verma",
+      "email": "sid.verma@example.com",
+      "phone": "+91 98801 77420",
+      "source": "Website",
+      "goal": "Corporate Wellness (15 seats)",
+      "stage": "New Enquiry",
+      "assignedTo": "Rohan Deshmukh",
+      "followUpDate": "2026-12-06",
+      "createdAt": "2026-12-05T05:10:00Z"
+    },
+    {
+      "id": "ld_05",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "name": "Olivia Chen",
+      "email": "olivia.chen@example.com",
+      "phone": "+1 212 555 0139",
+      "source": "Referral",
+      "goal": "Marathon Conditioning",
+      "stage": "Membership Purchased",
+      "assignedTo": "Maya Patel",
+      "followUpDate": "2026-12-10",
+      "notes": "Converted to Annual Executive via Jordan Rivera referral.",
+      "createdAt": "2026-11-29T14:00:00Z"
+    }
+  ],
+  "equipment": [
+    {
+      "id": "eq_01",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "name": "Eleiko IWF Competition Power Rack #1",
+      "category": "Strength",
+      "serialNumber": "ELK-2025-8821",
+      "purchasePriceUsd": 6400,
+      "status": "OPERATIONAL",
+      "lastServiced": "2026-11-12",
+      "nextServiceDue": "2027-02-12"
+    },
+    {
+      "id": "eq_02",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "name": "Skillrun Curved Treadmill #04",
+      "category": "Cardio",
+      "serialNumber": "TCH-2025-3309",
+      "purchasePriceUsd": 11200,
+      "status": "MAINTENANCE_DUE",
+      "lastServiced": "2026-08-20",
+      "nextServiceDue": "2026-12-08"
+    },
+    {
+      "id": "eq_03",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_austin",
+      "name": "Concept2 RowErg Model D #07",
+      "category": "Functional",
+      "serialNumber": "C2-2024-9941",
+      "purchasePriceUsd": 1150,
+      "status": "OPERATIONAL",
+      "lastServiced": "2026-11-01",
+      "nextServiceDue": "2027-03-01"
+    },
+    {
+      "id": "eq_04",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "name": "Infrared Sauna Recovery Cabin",
+      "category": "Recovery",
+      "serialNumber": "REC-2025-1102",
+      "purchasePriceUsd": 8900,
+      "status": "IN_REPAIR",
+      "lastServiced": "2026-10-15",
+      "nextServiceDue": "2026-12-06"
+    }
+  ],
+  "inventory": [
+    {
+      "id": "inv_01",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "sku": "FNX-WHEY-ISO",
+      "name": "FITNEX Isolate Whey Protein (2kg)",
+      "category": "Protein",
+      "stockQty": 34,
+      "reorderLevel": 12,
+      "unitPriceUsd": 68,
+      "supplier": "Apex Nutraceuticals"
+    },
+    {
+      "id": "inv_02",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "sku": "FNX-CREA-500",
+      "name": "Micronized Creatine Monohydrate",
+      "category": "Supplements",
+      "stockQty": 8,
+      "reorderLevel": 15,
+      "unitPriceUsd": 29,
+      "supplier": "Apex Nutraceuticals"
+    },
+    {
+      "id": "inv_03",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_austin",
+      "sku": "FNX-SHIRT-BLK",
+      "name": "FITNEX Technical Training Tee (Charcoal)",
+      "category": "Merchandise",
+      "stockQty": 42,
+      "reorderLevel": 10,
+      "unitPriceUsd": 42,
+      "supplier": "Studio Apparel Co."
+    },
+    {
+      "id": "inv_04",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "sku": "FNX-ELEC-30",
+      "name": "Zero-Sugar Electrolyte Hydration Pack",
+      "category": "Hydration",
+      "stockQty": 65,
+      "reorderLevel": 20,
+      "unitPriceUsd": 24,
+      "supplier": "HydroLab India"
+    }
+  ],
+  "payroll": [
+    {
+      "id": "pr_01",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "staffId": "usr_trainer_1",
+      "staffName": "Marcus Cole",
+      "role": "TRAINER",
+      "month": "2026-12",
+      "baseSalaryUsd": 4600,
+      "commissionUsd": 1120,
+      "incentiveUsd": 250,
+      "totalUsd": 5970,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "pr_02",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "staffId": "usr_trainer_2",
+      "staffName": "Priya Nair",
+      "role": "TRAINER",
+      "month": "2026-12",
+      "baseSalaryUsd": 4200,
+      "commissionUsd": 840,
+      "incentiveUsd": 150,
+      "totalUsd": 5190,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "pr_03",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "staffId": "usr_reception",
+      "staffName": "Maya Patel",
+      "role": "RECEPTIONIST",
+      "month": "2026-12",
+      "baseSalaryUsd": 3800,
+      "commissionUsd": 220,
+      "incentiveUsd": 100,
+      "totalUsd": 4120,
+      "status": "PAID"
+    },
+    {
+      "id": "pr_04",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "staffId": "usr_trainer_4",
+      "staffName": "Dr. Ananya Rao",
+      "role": "DIETITIAN",
+      "month": "2026-12",
+      "baseSalaryUsd": 4400,
+      "commissionUsd": 960,
+      "incentiveUsd": 200,
+      "totalUsd": 5560,
+      "status": "PAID"
+    }
+  ],
+  "coupons": [
+    {
+      "code": "FITNEX15",
+      "discountPercent": 15,
+      "description": "15% off any monthly or annual membership",
+      "active": true
+    },
+    {
+      "code": "WELCOME10",
+      "discountPercent": 10,
+      "description": "10% new athlete onboarding credit",
+      "active": true
+    },
+    {
+      "code": "CORP20",
+      "discountPercent": 20,
+      "description": "20% corporate partner discount",
+      "active": true
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "aud_155fe867",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Claire Vance",
+      "actorRole": "GYM_OWNER",
+      "action": "NOTIFICATION_DISPATCHED",
+      "target": "[WHATSAPP] Weekend Recovery Lounge Open",
+      "timestamp": "2026-12-05T21:45:50.735Z"
+    },
+    {
+      "id": "aud_6aa428e7",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Claire Vance",
+      "actorRole": "GYM_OWNER",
+      "action": "CLASS_CREATED",
+      "target": "Metabolic Conditioning mxaxz0mq (Thu 17:30)",
+      "timestamp": "2026-12-05T21:45:50.730Z"
+    },
+    {
+      "id": "aud_264b7806",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "APPOINTMENT_BOOKED",
+      "target": "Marcus Cole @ 2026-12-28 15:00",
+      "timestamp": "2026-12-05T21:45:50.692Z"
+    },
+    {
+      "id": "aud_ded3a549",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "PAYMENT_VERIFIED_AND_ACTIVATED",
+      "target": "INV-2026-1016 ($47.74 USD)",
+      "timestamp": "2026-12-05T21:45:50.688Z"
+    },
+    {
+      "id": "aud_6cbb7b85",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "MEMBER_REGISTERED",
+      "target": "FNX-MEM-1113",
+      "timestamp": "2026-12-05T21:45:50.456Z"
+    },
+    {
+      "id": "aud_b0038b7b",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Claire Vance",
+      "actorRole": "GYM_OWNER",
+      "action": "NOTIFICATION_DISPATCHED",
+      "target": "[WHATSAPP] Weekend Recovery Lounge Open",
+      "timestamp": "2026-12-05T21:45:25.049Z"
+    },
+    {
+      "id": "aud_4476abd6",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Claire Vance",
+      "actorRole": "GYM_OWNER",
+      "action": "CLASS_CREATED",
+      "target": "Metabolic Conditioning mxaxygza (Thu 17:30)",
+      "timestamp": "2026-12-05T21:45:25.044Z"
+    },
+    {
+      "id": "aud_249d44a3",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "APPOINTMENT_BOOKED",
+      "target": "Marcus Cole @ 2026-12-28 15:00",
+      "timestamp": "2026-12-05T21:45:24.979Z"
+    },
+    {
+      "id": "aud_b0da9f53",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "PAYMENT_VERIFIED_AND_ACTIVATED",
+      "target": "INV-2026-1015 ($47.74 USD)",
+      "timestamp": "2026-12-05T21:45:24.973Z"
+    },
+    {
+      "id": "aud_10e354c3",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "MEMBER_REGISTERED",
+      "target": "FNX-MEM-1112",
+      "timestamp": "2026-12-05T21:45:24.824Z"
+    },
+    {
+      "id": "aud_01",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Claire Vance",
+      "actorRole": "GYM_OWNER",
+      "action": "UPDATED_PLAN_PRICING",
+      "target": "Premium Membership ($79/mo)",
+      "timestamp": "2026-12-04T09:12:00Z"
+    },
+    {
+      "id": "aud_02",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Maya Patel",
+      "actorRole": "RECEPTIONIST",
+      "action": "VERIFIED_PAYMENT",
+      "target": "INV-2026-1004 ($97.42 USD)",
+      "timestamp": "2026-12-04T16:21:00Z"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "ch_01",
+      "gymId": "gym_fitnex_pro_01",
+      "title": "December 20-Session Consistency Sprint",
+      "metric": "Check-Ins",
+      "targetLabel": "20 club visits before Dec 31",
+      "endsOn": "2026-12-31",
+      "rewardPoints": 500,
+      "participants": [
+        {
+          "userId": "usr_member_2",
+          "userName": "Hannah Lindqvist",
+          "score": 14
+        },
+        {
+          "userId": "usr_member_1",
+          "userName": "Jordan Rivera",
+          "score": 11
+        },
+        {
+          "userId": "usr_member_4",
+          "userName": "Arjun Mehta",
+          "score": 9
+        },
+        {
+          "userId": "usr_f0539b43",
+          "userName": "Test Athlete",
+          "score": 2
+        },
+        {
+          "userId": "usr_cd4a4a6c",
+          "userName": "Test Athlete",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "id": "ch_02",
+      "gymId": "gym_fitnex_pro_01",
+      "title": "50,000m Concept2 RowErg Club Relay",
+      "metric": "Meters Rowed",
+      "targetLabel": "50,000 meters cumulative",
+      "endsOn": "2026-12-31",
+      "rewardPoints": 750,
+      "participants": [
+        {
+          "userId": "usr_member_1",
+          "userName": "Jordan Rivera",
+          "score": 34200
+        },
+        {
+          "userId": "usr_member_3",
+          "userName": "Liam OConnor",
+          "score": 28900
+        }
+      ]
+    }
+  ],
+  "lockers": [
+    {
+      "id": "lk_01",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "number": "M-101",
+      "zone": "Strength Floor",
+      "assignedUserId": "usr_member_2",
+      "assignedUserName": "Hannah Lindqvist"
+    },
+    {
+      "id": "lk_02",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "number": "M-102",
+      "zone": "Strength Floor"
+    },
+    {
+      "id": "lk_03",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "number": "M-103",
+      "zone": "Recovery Suite"
+    },
+    {
+      "id": "lk_04",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_austin",
+      "number": "A-204",
+      "zone": "Main Deck"
+    }
+  ],
+  "guestPasses": [
+    {
+      "id": "gp_954db011",
+      "gymId": "gym_fitnex_pro_01",
+      "issuedByUserId": "usr_cd4a4a6c",
+      "issuedByName": "Test Athlete",
+      "guestName": "Jordan Guest",
+      "guestEmail": "guest.mxaxz0mq@example.com",
+      "passCode": "FNX-GUEST-2694",
+      "validUntil": "2026-12-19",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "gp_d6f4832e",
+      "gymId": "gym_fitnex_pro_01",
+      "issuedByUserId": "usr_f0539b43",
+      "issuedByName": "Test Athlete",
+      "guestName": "Jordan Guest",
+      "guestEmail": "guest.mxaxygza@example.com",
+      "passCode": "FNX-GUEST-3843",
+      "validUntil": "2026-12-19",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "gp_01",
+      "gymId": "gym_fitnex_pro_01",
+      "issuedByUserId": "usr_member_1",
+      "issuedByName": "Jordan Rivera",
+      "guestName": "Samira Kapoor",
+      "guestEmail": "samira.k@example.com",
+      "passCode": "FNX-GUEST-8821",
+      "validUntil": "2026-12-19",
+      "status": "ACTIVE"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "nt_ff57e4b4",
+      "gymId": "gym_fitnex_pro_01",
+      "channel": "WHATSAPP",
+      "category": "PROMO",
+      "recipientRole": "ALL",
+      "title": "Weekend Recovery Lounge Open",
+      "message": "Complimentary cold plunge and infrared sauna access for Annual Pro members this weekend.",
+      "createdAt": "2026-12-05T21:45:50.735Z"
+    },
+    {
+      "id": "nt_b7b6bb78",
+      "gymId": "gym_fitnex_pro_01",
+      "channel": "WHATSAPP",
+      "category": "PROMO",
+      "recipientRole": "ALL",
+      "title": "Weekend Recovery Lounge Open",
+      "message": "Complimentary cold plunge and infrared sauna access for Annual Pro members this weekend.",
+      "createdAt": "2026-12-05T21:45:25.049Z"
+    },
+    {
+      "id": "nt_01",
+      "gymId": "gym_fitnex_pro_01",
+      "channel": "WHATSAPP",
+      "category": "APPOINTMENT",
+      "recipientRole": "MEMBER",
+      "title": "Personal Training Confirmed",
+      "message": "Your 09:00 session with Marcus Cole at Manhattan Flagship is confirmed for Dec 6.",
+      "createdAt": "2026-12-05T08:00:00Z"
+    },
+    {
+      "id": "nt_02",
+      "gymId": "gym_fitnex_pro_01",
+      "channel": "EMAIL",
+      "category": "INACTIVITY",
+      "recipientRole": "GYM_OWNER",
+      "title": "Retention Alert: 3 Inactive Members",
+      "message": "Liam OConnor, Arjun Mehta, and Chloe Park have not checked in for 15+ days.",
+      "createdAt": "2026-12-05T07:30:00Z"
+    },
+    {
+      "id": "nt_03",
+      "gymId": "gym_fitnex_pro_01",
+      "channel": "IN_APP",
+      "category": "PROMO",
+      "recipientRole": "ALL",
+      "title": "Winter Annual Savings Active",
+      "message": "Use promo code FITNEX15 at checkout for 15% off USD monthly or annual upgrades.",
+      "createdAt": "2026-12-04T12:00:00Z"
+    }
+  ]
+}

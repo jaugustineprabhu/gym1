@@ -1,0 +1,6 @@
+{
+  "name": "FITNEX PRO",
+  "description": "Multi-tenant gym management SaaS platform with public fitness brand website, member/trainer/receptionist portals, USD billing, and AI-powered fitness & business analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
