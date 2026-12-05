@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Client-side SPA routing for all 7 multipage routes (/about, /programs, /memberships, /trainers, /timetable, /contact)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

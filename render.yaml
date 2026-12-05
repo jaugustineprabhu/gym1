@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: fitnex-pro-api
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npx tsx server.ts
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGINS
+        value: https://gym1980.netlify.app
+      - key: FRONTEND_URL
+        value: https://gym1980.netlify.app
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DISABLE_DEMO_MODE
+        value: "false"

@@ -24,7 +24,7 @@ import {
   YAxis,
 } from 'recharts';
 import { WorkspaceShell } from './WorkspaceShell';
-import { apiRequest, formatUsd, getAuthToken } from '../lib/api';
+import { apiRequest, formatUsd, getAuthToken, resolveApiUrl } from '../lib/api';
 import type {
   AuditLogEntry,
   Branch,
@@ -190,7 +190,7 @@ export function AdminDashboard({
   async function handleExportCsv() {
     try {
       const token = getAuthToken();
-      const res = await fetch('/api/admin/export/revenue.csv', {
+      const res = await fetch(resolveApiUrl('/api/admin/export/revenue.csv'), {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
       if (!res.ok) throw new Error('Unable to export CSV report.');
