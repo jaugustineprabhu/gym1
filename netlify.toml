@@ -2,7 +2,19 @@
   command = "npm run build"
   publish = "dist"
 
-# Client-side SPA routing for all 7 multipage routes (/about, /programs, /memberships, /trainers, /timetable, /contact)
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  external_node_modules = ["express", "mongoose"]
+
+# Route all /api/* traffic to the FITNEX PRO Express serverless function
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# Preserve SPA routing so all 7 multipage React routes work on refresh
 [[redirects]]
   from = "/*"
   to = "/index.html"

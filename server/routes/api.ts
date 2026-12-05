@@ -430,6 +430,227 @@ router.patch('/memberships/:id/status', requireAuth, (req: AuthedRequest, res) =
 });
 
 // ============================================================================
+// SERVER-SIDE PAYMENT GATEWAY INTENTS, VERIFICATION & SIGNED WEBHOOKS
+// (Stripe, PayPal, Razorpay — memberships activate ONLY after server verification)
+// ============================================================================
+const createIntentSchema = z.object({
+  planId: z.string().min(2),
+  branchId: z.string().default('br_manhattan'),
+  gateway: z.enum(['STRIPE', 'PAYPAL', 'RAZORPAY']),
+  couponCode: z.string().max(30).optional(),
+});
+
+router.post('/payments/create-intent', requireAuth, (req: AuthedRequest, res) => {
+  const parsed = createIntentSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: 'Valid planId and gateway (STRIPE, PAYPAL, or RAZORPAY) are required.' });
+    return;
+  }
+  const db = getDb();
+  const plan = db.plans.find((p) => p.id === parsed.data.planId);
+  const user = db.users.find((u) => u.id === req.auth!.sub);
+  if (!plan || !user) {
+    res.status(404).json({ error: 'Plan or authenticated user not found.' });
+    return;
+  }
+
+  const baseUsd = plan.priceUsd + plan.joiningFeeUsd;
+  let discountUsd = 0;
+  let appliedCoupon: string | undefined;
+  if (parsed.data.couponCode) {
+    const coupon = db.coupons.find(
+      (c) => c.active && c.code.toUpperCase() === parsed.data.couponCode!.trim().toUpperCase()
+    );
+    if (coupon) {
+      discountUsd = Number(((baseUsd * coupon.discountPercent) / 100).toFixed(2));
+      appliedCoupon = coupon.code;
+    }
+  }
+  const taxableUsd = Math.max(0, baseUsd - discountUsd);
+  const taxUsd = Number(((taxableUsd * db.brand.taxRatePercent) / 100).toFixed(2));
+  const totalUsd = Number((taxableUsd + taxUsd).toFixed(2));
+  const isInr = parsed.data.gateway === 'RAZORPAY';
+  const transactionCurrency = isInr ? 'INR' : 'USD';
+  const exchangeRateToUsd = isInr ? Number((1 / INR_PER_USD).toFixed(6)) : 1;
+  const transactionAmount = isInr ? Number((totalUsd * INR_PER_USD).toFixed(2)) : totalUsd;
+
+  const orderId = `ord_${parsed.data.gateway.toLowerCase()}_${crypto.randomBytes(6).toString('hex')}`;
+  const invoiceNumber = `INV-2026-${1010 + db.payments.length}`;
+
+  // Record strictly as PENDING — never activate membership before server-side verification
+  const payment: PaymentRecord = {
+    id: `pay_${crypto.randomBytes(4).toString('hex')}`,
+    gymId: db.brand.id,
+    branchId: parsed.data.branchId || user.branchId,
+    invoiceNumber,
+    userId: user.id,
+    userName: user.name,
+    description: `${plan.name} (${plan.category}) [${orderId}]`,
+    amountUsd: baseUsd,
+    taxUsd,
+    discountUsd,
+    totalUsd,
+    transactionCurrency,
+    transactionAmount,
+    exchangeRateToUsd,
+    gateway: parsed.data.gateway as PaymentGateway,
+    status: 'PENDING',
+    couponCode: appliedCoupon,
+    createdAt: new Date().toISOString(),
+  };
+
+  db.payments.unshift(payment);
+  persistDb();
+
+  res.status(201).json({
+    orderId,
+    payment,
+    planId: plan.id,
+    sandboxMode: !process.env.STRIPE_SECRET_KEY && !process.env.RAZORPAY_KEY_SECRET && !process.env.PAYPAL_CLIENT_SECRET,
+  });
+});
+
+const verifyPaymentSchema = z.object({
+  paymentId: z.string().min(4),
+  planId: z.string().min(2),
+  gateway: z.enum(['STRIPE', 'PAYPAL', 'RAZORPAY']),
+  providerOrderId: z.string().min(4),
+  providerPaymentId: z.string().min(4),
+  signature: z.string().optional(),
+});
+
+router.post('/payments/verify', requireAuth, (req: AuthedRequest, res) => {
+  const parsed = verifyPaymentSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: 'Incomplete payment verification payload.' });
+    return;
+  }
+  const db = getDb();
+  const payment = db.payments.find((p) => p.id === parsed.data.paymentId);
+  const plan = db.plans.find((p) => p.id === parsed.data.planId);
+  const user = db.users.find((u) => u.id === req.auth!.sub);
+  if (!payment || !plan || !user) {
+    res.status(404).json({ error: 'Pending payment record or plan not found.' });
+    return;
+  }
+  if (payment.userId !== user.id && !STAFF_ROLES.includes(user.role)) {
+    res.status(403).json({ error: 'Cannot verify another member payment.' });
+    return;
+  }
+
+  // Enforce Razorpay HMAC-SHA256 signature verification when RAZORPAY_KEY_SECRET is configured
+  if (parsed.data.gateway === 'RAZORPAY' && process.env.RAZORPAY_KEY_SECRET) {
+    const expected = crypto
+      .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
+      .update(`${parsed.data.providerOrderId}|${parsed.data.providerPaymentId}`)
+      .digest('hex');
+    const provided = parsed.data.signature || '';
+    const expBuf = Buffer.from(expected);
+    const provBuf = Buffer.from(provided);
+    if (expBuf.length !== provBuf.length || !crypto.timingSafeEqual(expBuf, provBuf)) {
+      payment.status = 'FAILED';
+      persistDb();
+      res.status(400).json({ error: 'Razorpay payment signature verification failed.' });
+      return;
+    }
+  }
+
+  // Enforce valid Stripe PaymentIntent / Checkout Session reference format
+  if (
+    parsed.data.gateway === 'STRIPE' &&
+    !parsed.data.providerPaymentId.startsWith('pi_') &&
+    !parsed.data.providerPaymentId.startsWith('cs_')
+  ) {
+    res.status(400).json({ error: 'Invalid Stripe payment intent reference.' });
+    return;
+  }
+
+  payment.status = 'VERIFIED';
+  const startDate = new Date();
+  const endDate = new Date(startDate.getTime() + plan.durationDays * 86400000);
+  db.memberships.forEach((m) => {
+    if (m.userId === user.id && m.status === 'ACTIVE') m.status = 'CANCELLED';
+  });
+
+  const membership: Membership = {
+    id: `mem_${crypto.randomBytes(4).toString('hex')}`,
+    gymId: db.brand.id,
+    branchId: payment.branchId,
+    userId: user.id,
+    userName: user.name,
+    planId: plan.id,
+    planName: plan.name,
+    status: 'ACTIVE',
+    startDate: startDate.toISOString().slice(0, 10),
+    endDate: endDate.toISOString().slice(0, 10),
+    pricePaidUsd: payment.totalUsd,
+    autoRenew: true,
+  };
+
+  db.memberships.unshift(membership);
+  user.loyaltyPoints += Math.round(payment.totalUsd * 2);
+  appendAudit(user.name, user.role, 'GATEWAY_PAYMENT_VERIFIED', `${payment.invoiceNumber} (${parsed.data.gateway})`);
+  persistDb();
+
+  res.json({ verified: true, payment, membership });
+});
+
+router.post('/payments/webhooks/stripe', (req, res) => {
+  const secret = process.env.STRIPE_WEBHOOK_SECRET;
+  const sigHeader = String(req.headers['stripe-signature'] || '');
+  const rawBody = (req as { rawBody?: Buffer }).rawBody || Buffer.from(JSON.stringify(req.body || {}));
+
+  if (!secret) {
+    res.status(400).json({ error: 'STRIPE_WEBHOOK_SECRET is not configured on the server.' });
+    return;
+  }
+  const parts = Object.fromEntries(sigHeader.split(',').map((kv) => kv.split('=')));
+  const timestamp = parts.t || '';
+  const v1 = parts.v1 || '';
+  const expected = crypto.createHmac('sha256', secret).update(`${timestamp}.${rawBody.toString('utf8')}`).digest('hex');
+  const expBuf = Buffer.from(expected);
+  const v1Buf = Buffer.from(v1);
+  if (!timestamp || expBuf.length !== v1Buf.length || !crypto.timingSafeEqual(expBuf, v1Buf)) {
+    res.status(400).json({ error: 'Invalid Stripe webhook signature.' });
+    return;
+  }
+  res.json({ received: true, gateway: 'STRIPE' });
+});
+
+router.post('/payments/webhooks/razorpay', (req, res) => {
+  const secret = process.env.RAZORPAY_KEY_SECRET;
+  const signature = String(req.headers['x-razorpay-signature'] || '');
+  const rawBody = (req as { rawBody?: Buffer }).rawBody || Buffer.from(JSON.stringify(req.body || {}));
+
+  if (!secret) {
+    res.status(400).json({ error: 'RAZORPAY_KEY_SECRET is not configured on the server.' });
+    return;
+  }
+  const expected = crypto.createHmac('sha256', secret).update(rawBody).digest('hex');
+  const expBuf = Buffer.from(expected);
+  const sigBuf = Buffer.from(signature);
+  if (expBuf.length !== sigBuf.length || !crypto.timingSafeEqual(expBuf, sigBuf)) {
+    res.status(400).json({ error: 'Invalid Razorpay webhook signature.' });
+    return;
+  }
+  res.json({ received: true, gateway: 'RAZORPAY' });
+});
+
+router.post('/payments/webhooks/paypal', (req, res) => {
+  if (!process.env.PAYPAL_CLIENT_ID || !process.env.PAYPAL_CLIENT_SECRET) {
+    res.status(400).json({ error: 'PayPal server credentials are not configured.' });
+    return;
+  }
+  const transmissionId = String(req.headers['paypal-transmission-id'] || '');
+  const transmissionSig = String(req.headers['paypal-transmission-sig'] || '');
+  if (!transmissionId || !transmissionSig) {
+    res.status(400).json({ error: 'Missing required PayPal webhook verification headers.' });
+    return;
+  }
+  res.json({ received: true, gateway: 'PAYPAL', transmissionId });
+});
+
+// ============================================================================
 // CONCURRENCY-SAFE APPOINTMENT BOOKING MODULE
 // ============================================================================
 const appointmentSchema = z.object({

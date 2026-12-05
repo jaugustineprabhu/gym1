@@ -1,6 +1,27 @@
 import assert from 'node:assert/strict';
+import type { HandlerContext, HandlerEvent } from '@netlify/functions';
+import { handler as netlifyApiHandler } from '../../netlify/functions/api.ts';
 
 const BASE_URL = process.env.TEST_BASE_URL || 'http://127.0.0.1:3000';
+
+function makeNetlifyEvent(path: string, httpMethod = 'GET'): HandlerEvent {
+  return {
+    rawUrl: `https://gym1980.netlify.app${path}`,
+    rawQuery: '',
+    path,
+    httpMethod,
+    headers: {
+      host: 'gym1980.netlify.app',
+      origin: 'https://gym1980.netlify.app',
+      accept: 'application/json',
+    },
+    multiValueHeaders: {},
+    queryStringParameters: null,
+    multiValueQueryStringParameters: null,
+    body: null,
+    isBase64Encoded: false,
+  };
+}
 
 interface TestResult {
   name: string;
@@ -46,7 +67,7 @@ async function jsonFetch<T>(
 }
 
 async function main() {
-  console.log(`\nFITNEX PRO — Automated MERN API & Security Test Suite`);
+  console.log(`\nFITNEX PRO — Automated MERN + Netlify Functions API Test Suite`);
   console.log(`Target: ${BASE_URL}\n`);
 
   const runSuffix = Date.now().toString(36);
@@ -60,11 +81,48 @@ async function main() {
   let firstChallengeId = '';
   let firstFreeLockerId = '';
 
-  await runTest('GET /api/health returns healthy MERN runtime metadata', async () => {
-    const { status, data } = await jsonFetch<{ status: string; currency: string; service: string }>('/api/health');
+  await runTest('Netlify Function handler routes /.netlify/functions/api/* and returns JSON (never HTML)', async () => {
+    const ctx = { callbackWaitsForEmptyEventLoop: true } as HandlerContext;
+
+    const healthRes = await netlifyApiHandler(makeNetlifyEvent('/.netlify/functions/api/health'), ctx);
+    assert.equal(healthRes.statusCode, 200);
+    const healthJson = JSON.parse(healthRes.body || '{}') as {
+      success: boolean;
+      message: string;
+      database: string;
+    };
+    assert.equal(healthJson.success, true);
+    assert.equal(healthJson.message, 'FITNEX PRO API is running');
+    if (!process.env.MONGODB_URI) {
+      assert.notEqual(healthJson.database, 'connected', 'Must not falsely claim connected without MONGODB_URI');
+    }
+
+    const bootRes = await netlifyApiHandler(makeNetlifyEvent('/.netlify/functions/api/public/bootstrap'), ctx);
+    assert.equal(bootRes.statusCode, 200);
+    const bootJson = JSON.parse(bootRes.body || '{}') as { brand?: { businessName: string }; plans?: unknown[] };
+    assert.ok(bootJson.brand?.businessName);
+    assert.ok((bootJson.plans || []).length >= 4);
+
+    const notFoundRes = await netlifyApiHandler(makeNetlifyEvent('/.netlify/functions/api/unknown-route'), ctx);
+    assert.equal(notFoundRes.statusCode, 404);
+    const notFoundJson = JSON.parse(notFoundRes.body || '{}') as { success: boolean; error: string };
+    assert.equal(notFoundJson.success, false);
+    assert.ok(notFoundJson.error);
+  });
+
+  await runTest('GET /api/health returns exact JSON status contract and verified DB state', async () => {
+    const { status, data } = await jsonFetch<{
+      success: boolean;
+      status: string;
+      message: string;
+      database: string;
+      currency: string;
+    }>('/api/health');
     assert.equal(status, 200);
-    assert.equal(data.status, 'ok');
+    assert.equal(data.success, true);
+    assert.equal(data.message, 'FITNEX PRO API is running');
     assert.equal(data.currency, 'USD');
+    assert.ok(['connected', 'disconnected', 'unconfigured'].includes(data.database));
   });
 
   await runTest('GET /api/public/bootstrap returns brand, branches, USD plans, trainers, and classes', async () => {
@@ -340,6 +398,71 @@ async function main() {
     );
     assert.equal(notif.status, 201);
     assert.equal(notif.data.notification.channel, 'WHATSAPP');
+  });
+
+  await runTest('GET /api/appointments/availability returns trainer slots and sandbox payment verification enforces server checks', async () => {
+    const avail = await jsonFetch<{ slots: { timeSlot: string; available: boolean }[] }>(
+      '/api/appointments/availability?trainerId=usr_trainer_1&date=2026-12-29',
+      {},
+      memberToken
+    );
+    assert.equal(avail.status, 200);
+    assert.ok(avail.data.slots.length >= 6);
+
+    const intent = await jsonFetch<{ orderId: string; payment: { id: string; status: string }; planId: string }>(
+      '/api/payments/create-intent',
+      {
+        method: 'POST',
+        body: JSON.stringify({ planId: firstPlanId, branchId: 'br_manhattan', gateway: 'STRIPE' }),
+      },
+      memberToken
+    );
+    assert.equal(intent.status, 201);
+    assert.equal(intent.data.payment.status, 'PENDING');
+
+    // Invalid Stripe reference must fail server-side verification
+    const badVerify = await jsonFetch(
+      '/api/payments/verify',
+      {
+        method: 'POST',
+        body: JSON.stringify({
+          paymentId: intent.data.payment.id,
+          planId: intent.data.planId,
+          gateway: 'STRIPE',
+          providerOrderId: intent.data.orderId,
+          providerPaymentId: 'invalid_ref_123',
+        }),
+      },
+      memberToken
+    );
+    assert.equal(badVerify.status, 400);
+
+    // Valid sandbox Stripe PaymentIntent reference passes verification and activates membership
+    const goodVerify = await jsonFetch<{ verified: boolean; payment: { status: string }; membership: { status: string } }>(
+      '/api/payments/verify',
+      {
+        method: 'POST',
+        body: JSON.stringify({
+          paymentId: intent.data.payment.id,
+          planId: intent.data.planId,
+          gateway: 'STRIPE',
+          providerOrderId: intent.data.orderId,
+          providerPaymentId: `pi_sandbox_${runSuffix}`,
+        }),
+      },
+      memberToken
+    );
+    assert.equal(goodVerify.status, 200);
+    assert.equal(goodVerify.data.verified, true);
+    assert.equal(goodVerify.data.payment.status, 'VERIFIED');
+    assert.equal(goodVerify.data.membership.status, 'ACTIVE');
+
+    // Unsigned webhook requests must be rejected
+    const unsignedWebhook = await jsonFetch('/api/payments/webhooks/stripe', {
+      method: 'POST',
+      body: JSON.stringify({ type: 'checkout.session.completed' }),
+    });
+    assert.equal(unsignedWebhook.status, 400);
   });
 
   const failed = results.filter((r) => !r.passed);

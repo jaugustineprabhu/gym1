@@ -1,7 +1,9 @@
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import crypto from 'crypto';
 import { hashPassword } from '../middleware/auth.ts';
+import { connectMongoIfConfigured, TenantStateModel } from '../models/mongooseSchemas.ts';
 import type {
   Appointment,
   AttendanceRecord,
@@ -61,7 +63,12 @@ export interface FitnexDatabase {
   notifications: NotificationItem[];
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const IS_SERVERLESS = Boolean(
+  process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.LAMBDA_TASK_ROOT
+);
+const DATA_DIR = IS_SERVERLESS
+  ? path.join(os.tmpdir(), 'fitnex-pro-data')
+  : path.resolve(process.cwd(), 'data');
 const DATA_FILE = path.join(DATA_DIR, 'fitnex-db.json');
 
 const GYM_ID = 'gym_fitnex_pro_01';
@@ -1462,7 +1469,50 @@ function createInitialSeed(): FitnexDatabase {
 }
 
 let cachedDb: FitnexDatabase | null = null;
+let mongoHydrated = false;
+let pendingMongoSync: Promise<void> | null = null;
 const bookingLocks = new Set<string>();
+
+function mergeWithSeed(parsed: Partial<FitnexDatabase>): FitnexDatabase {
+  const seed = createInitialSeed();
+  return {
+    ...seed,
+    ...parsed,
+    challenges: parsed.challenges ?? seed.challenges,
+    lockers: parsed.lockers ?? seed.lockers,
+    guestPasses: parsed.guestPasses ?? seed.guestPasses,
+    notifications: parsed.notifications ?? seed.notifications,
+  };
+}
+
+export async function hydrateDbFromMongo(): Promise<void> {
+  if (mongoHydrated) return;
+  const connected = await connectMongoIfConfigured();
+  if (!connected) return;
+
+  try {
+    const doc = await TenantStateModel.findOne({ gymId: GYM_ID }).lean<{ payload?: Partial<FitnexDatabase> } | null>();
+    if (doc?.payload) {
+      cachedDb = mergeWithSeed(doc.payload);
+    } else {
+      const initial = getDb();
+      await TenantStateModel.findOneAndUpdate(
+        { gymId: GYM_ID },
+        { gymId: GYM_ID, payload: initial, updatedAtIso: new Date().toISOString() },
+        { upsert: true, new: true }
+      );
+    }
+    mongoHydrated = true;
+  } catch (err) {
+    console.warn('MongoDB state hydration skipped:', (err as Error).message);
+  }
+}
+
+export async function flushMongoSync(): Promise<void> {
+  if (pendingMongoSync) {
+    await pendingMongoSync.catch(() => undefined);
+  }
+}
 
 export function getDb(): FitnexDatabase {
   if (cachedDb) return cachedDb;
@@ -1470,15 +1520,7 @@ export function getDb(): FitnexDatabase {
     if (fs.existsSync(DATA_FILE)) {
       const raw = fs.readFileSync(DATA_FILE, 'utf8');
       const parsed = JSON.parse(raw) as Partial<FitnexDatabase>;
-      const seed = createInitialSeed();
-      cachedDb = {
-        ...seed,
-        ...parsed,
-        challenges: parsed.challenges ?? seed.challenges,
-        lockers: parsed.lockers ?? seed.lockers,
-        guestPasses: parsed.guestPasses ?? seed.guestPasses,
-        notifications: parsed.notifications ?? seed.notifications,
-      };
+      cachedDb = mergeWithSeed(parsed);
       return cachedDb;
     }
   } catch (err) {
@@ -1491,12 +1533,32 @@ export function getDb(): FitnexDatabase {
 
 export function persistDb(): void {
   if (!cachedDb) return;
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    const tmpFile = `${DATA_FILE}.tmp`;
+    fs.writeFileSync(tmpFile, JSON.stringify(cachedDb, null, 2), 'utf8');
+    fs.renameSync(tmpFile, DATA_FILE);
+  } catch (err) {
+    console.warn('Local disk persistence skipped (read-only filesystem):', (err as Error).message);
   }
-  const tmpFile = `${DATA_FILE}.tmp`;
-  fs.writeFileSync(tmpFile, JSON.stringify(cachedDb, null, 2), 'utf8');
-  fs.renameSync(tmpFile, DATA_FILE);
+
+  if (process.env.MONGODB_URI) {
+    const snapshot = cachedDb;
+    pendingMongoSync = connectMongoIfConfigured()
+      .then(async (connected) => {
+        if (!connected) return;
+        await TenantStateModel.findOneAndUpdate(
+          { gymId: GYM_ID },
+          { gymId: GYM_ID, payload: snapshot, updatedAtIso: new Date().toISOString() },
+          { upsert: true }
+        );
+      })
+      .catch((err) => {
+        console.warn('MongoDB background sync warning:', (err as Error).message);
+      });
+  }
 }
 
 export function sanitizeUser(user: StoredUser): UserProfile {

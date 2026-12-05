@@ -3,16 +3,22 @@
 
 let memoryToken: string | null = null;
 
-// In production (e.g. Netlify frontend -> Render backend), set VITE_API_BASE_URL
-// to your deployed Express origin (e.g. https://fitnex-pro-api.onrender.com).
-// When unset (local dev or same-origin hosting), relative /api/* paths are used.
-const RAW_API_BASE = (import.meta.env.VITE_API_BASE_URL || '').trim();
-export const API_BASE_URL = RAW_API_BASE.replace(/\/+$/, '');
+// Production on Netlify uses VITE_API_BASE_URL=/api (same-origin Netlify Function via /api/* redirect).
+// Never defaults to localhost; prevents accidental /api/api/ duplication when path already starts with /api.
+const RAW_API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').trim();
+export const API_BASE_URL = RAW_API_BASE.replace(/\/+$/, '') || '/api';
 
 export function resolveApiUrl(path: string): string {
   if (/^https?:\/\//i.test(path)) return path;
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-  return API_BASE_URL ? `${API_BASE_URL}${normalizedPath}` : normalizedPath;
+
+  // Avoid duplicate /api/api/... when VITE_API_BASE_URL ends with /api and path starts with /api
+  if (API_BASE_URL.endsWith('/api') && (normalizedPath === '/api' || normalizedPath.startsWith('/api/'))) {
+    const suffix = normalizedPath.slice('/api'.length);
+    return `${API_BASE_URL}${suffix}`;
+  }
+
+  return `${API_BASE_URL}${normalizedPath}`;
 }
 
 export function setAuthToken(token: string | null): void {
@@ -46,10 +52,9 @@ export async function apiRequest<T>(
   if (!res.ok) {
     let errorMessage = `Request failed (${res.status})`;
     if (contentType.includes('application/json')) {
-      const errData = (await res.json()) as { error?: string };
+      const errData = (await res.json()) as { error?: string; message?: string };
       if (errData.error) errorMessage = errData.error;
-    } else if (res.status === 404 && !API_BASE_URL && typeof window !== 'undefined' && window.location.hostname.endsWith('netlify.app')) {
-      errorMessage = 'Backend API not reachable (404). Set VITE_API_BASE_URL in Netlify to your deployed Render backend URL.';
+      else if (errData.message) errorMessage = errData.message;
     }
     throw new Error(errorMessage);
   }
@@ -58,9 +63,9 @@ export async function apiRequest<T>(
     return (await res.json()) as T;
   }
 
-  if (contentType.includes('text/html') && path.startsWith('/api')) {
+  if (contentType.includes('text/html')) {
     throw new Error(
-      'Received HTML instead of API JSON. Set VITE_API_BASE_URL in Netlify environment variables to your Render backend URL.'
+      'Received HTML instead of API JSON. Verify Netlify Functions deployed cleanly and /api/* redirect is active.'
     );
   }
 

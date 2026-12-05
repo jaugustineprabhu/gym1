@@ -101,25 +101,124 @@ AppointmentSchema.index(
   { unique: true, partialFilterExpression: { status: { $in: ['CONFIRMED', 'PENDING_APPROVAL'] } } }
 );
 
+// Durable serverless state store in MongoDB Atlas so all mutations survive Netlify cold starts
+const TenantStateSchema = new Schema(
+  {
+    gymId: { type: String, required: true, unique: true, index: true },
+    payload: { type: Schema.Types.Mixed, required: true },
+    updatedAtIso: { type: String, required: true },
+  },
+  { timestamps: true, collection: 'fitnex_tenant_states' }
+);
+
 export const GymModel = mongoose.models.Gym || mongoose.model('Gym', GymSchema);
 export const BranchModel = mongoose.models.Branch || mongoose.model('Branch', BranchSchema);
 export const UserModel = mongoose.models.User || mongoose.model('User', UserSchema);
-export const MembershipPlanModel = mongoose.models.MembershipPlan || mongoose.model('MembershipPlan', MembershipPlanSchema);
+export const MembershipPlanModel =
+  mongoose.models.MembershipPlan || mongoose.model('MembershipPlan', MembershipPlanSchema);
 export const PaymentModel = mongoose.models.Payment || mongoose.model('Payment', PaymentSchema);
-export const AppointmentModel = mongoose.models.Appointment || mongoose.model('Appointment', AppointmentSchema);
+export const AppointmentModel =
+  mongoose.models.Appointment || mongoose.model('Appointment', AppointmentSchema);
+export const TenantStateModel =
+  mongoose.models.TenantState || mongoose.model('TenantState', TenantStateSchema);
 
-let mongoConnected = false;
+// ============================================================================
+// SERVERLESS-SAFE MONGODB ATLAS CONNECTION CACHE
+// ============================================================================
+interface MongooseCache {
+  conn: typeof mongoose | null;
+  promise: Promise<typeof mongoose> | null;
+  lastError: string | null;
+  failedAt: number;
+  loggedFallback: boolean;
+}
 
-export async function connectMongoIfConfigured(): Promise<boolean> {
-  const uri = process.env.MONGODB_URI;
-  if (!uri || mongoConnected) return mongoConnected;
-  try {
-    await mongoose.connect(uri, { serverSelectionTimeoutMS: 4000 });
-    mongoConnected = true;
-    console.log('Connected to MongoDB via MONGODB_URI');
-    return true;
-  } catch (err) {
-    console.warn('MongoDB connection unavailable; running with persistent local document store.', (err as Error).message);
+const RETRY_COOLDOWN_MS = 60_000;
+
+const globalWithMongo = globalThis as typeof globalThis & {
+  __fitnexMongooseCache?: MongooseCache;
+};
+
+const mongoCache: MongooseCache = globalWithMongo.__fitnexMongooseCache || {
+  conn: null,
+  promise: null,
+  lastError: null,
+  failedAt: 0,
+  loggedFallback: false,
+};
+globalWithMongo.__fitnexMongooseCache = mongoCache;
+
+export async function connectMongoIfConfigured(forceRetry = false): Promise<boolean> {
+  const uri = (process.env.MONGODB_URI || '').trim();
+  if (!uri) {
+    mongoCache.lastError = null;
     return false;
+  }
+
+  if (mongoCache.conn && mongoose.connection.readyState === 1) {
+    return true;
+  }
+
+  // Avoid stalling every API request with 5s timeouts when Atlas IP allowlist blocks the runtime
+  if (!forceRetry && mongoCache.failedAt > 0 && Date.now() - mongoCache.failedAt < RETRY_COOLDOWN_MS) {
+    return false;
+  }
+
+  try {
+    if (!mongoCache.promise) {
+      mongoCache.promise = mongoose.connect(uri, {
+        bufferCommands: false,
+        maxPoolSize: 5,
+        serverSelectionTimeoutMS: 3500,
+        socketTimeoutMS: 20000,
+      });
+    }
+    mongoCache.conn = await mongoCache.promise;
+    mongoCache.lastError = null;
+    mongoCache.failedAt = 0;
+    mongoCache.loggedFallback = false;
+    return mongoose.connection.readyState === 1;
+  } catch (err) {
+    mongoCache.promise = null;
+    mongoCache.conn = null;
+    mongoCache.failedAt = Date.now();
+    mongoCache.lastError = (err as Error).message;
+    if (!mongoCache.loggedFallback) {
+      mongoCache.loggedFallback = true;
+      console.info(
+        'FITNEX PRO: Running on local persistent store (MongoDB Atlas unreachable from current IP; add 0.0.0.0/0 in Atlas Network Access to enable Atlas sync).'
+      );
+    }
+    return false;
+  }
+}
+
+export async function checkDatabaseHealth(): Promise<{
+  status: 'connected' | 'disconnected' | 'unconfigured';
+  connected: boolean;
+  hint?: string;
+}> {
+  const uri = (process.env.MONGODB_URI || '').trim();
+  if (!uri) {
+    return { status: 'unconfigured', connected: false };
+  }
+
+  const ok = await connectMongoIfConfigured();
+  if (!ok || mongoose.connection.readyState !== 1 || !mongoose.connection.db) {
+    return {
+      status: 'disconnected',
+      connected: false,
+      hint: 'Whitelist 0.0.0.0/0 in MongoDB Atlas Network Access for cloud/serverless runtimes.',
+    };
+  }
+
+  try {
+    await mongoose.connection.db.admin().ping();
+    return { status: 'connected', connected: true };
+  } catch {
+    mongoCache.conn = null;
+    mongoCache.promise = null;
+    mongoCache.failedAt = Date.now();
+    return { status: 'disconnected', connected: false };
   }
 }
