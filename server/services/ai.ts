@@ -26,9 +26,22 @@ export interface StructuredBusinessAnalysis {
 }
 
 function getClient(): GoogleGenAI {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    throw new Error('GEMINI_API_KEY is not configured in Settings > Secrets.');
+  const apiKey = (
+    process.env.GEMINI_API_KEY ||
+    process.env.GOOGLE_API_KEY ||
+    process.env.API_KEY ||
+    ''
+  ).trim();
+
+  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
+    const isNetlify = Boolean(
+      process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.LAMBDA_TASK_ROOT
+    );
+    throw new Error(
+      isNetlify
+        ? 'GEMINI_API_KEY is not configured in Netlify. Add GEMINI_API_KEY in Netlify → Site configuration → Environment variables and trigger a new deploy.'
+        : 'GEMINI_API_KEY is not configured in Settings > Secrets (or in your hosting environment variables).'
+    );
   }
   return new GoogleGenAI({
     apiKey,
@@ -79,9 +92,10 @@ export async function generateFitnessCoaching(params: {
     .join('\n');
 
   const response = await ai.models.generateContent({
-    model: 'gemini-4-hydrogen',
+    model: 'gemini-3.1-flash-lite',
     contents: contextLines,
     config: {
+      thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
       systemInstruction,
     },
   });

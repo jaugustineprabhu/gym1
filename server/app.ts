@@ -178,7 +178,11 @@ export function createExpressApp(): Express {
           FRONTEND_URL: Boolean((process.env.FRONTEND_URL || '').trim()),
           CORS_ORIGINS: Boolean((process.env.CORS_ORIGINS || '').trim()),
           APP_URL: Boolean((process.env.APP_URL || '').trim()),
-          GEMINI_API_KEY: Boolean((process.env.GEMINI_API_KEY || '').trim()),
+          GEMINI_API_KEY: Boolean(
+            (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.API_KEY || '')
+              .trim()
+              .replace(/^MY_GEMINI_API_KEY$/, '')
+          ),
           STRIPE_SECRET_KEY: Boolean((process.env.STRIPE_SECRET_KEY || '').trim()),
           RAZORPAY_KEY_ID: Boolean((process.env.RAZORPAY_KEY_ID || '').trim()),
           PAYPAL_CLIENT_ID: Boolean((process.env.PAYPAL_CLIENT_ID || '').trim()),
