@@ -138,19 +138,27 @@ export function WorkspaceShell({
       {/* Mobile Sidebar Drawer */}
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="w-64 bg-[#111315] text-white flex flex-col justify-between p-4 shadow-2xl">
+          <div className="w-72 max-w-[85vw] bg-[#111315] text-white flex flex-col justify-between p-4 shadow-2xl overflow-y-auto">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-white/10">
                 <span className="font-display text-xl font-bold uppercase">{brandName}</span>
                 <button
                   type="button"
                   onClick={() => setSidebarOpen(false)}
+                  aria-label="Close navigation"
                   className="p-1.5 text-neutral-400 hover:text-white"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <nav className="mt-4 space-y-1">
+              <div className="py-3 border-b border-white/10">
+                <p className="text-[11px] text-neutral-400">{portalLabel}</p>
+                <p className="text-sm font-semibold text-white truncate">{user.name}</p>
+                <p className="text-[11px] text-neutral-400 truncate">
+                  {ROLE_LABELS[user.role]} · {user.memberCode}
+                </p>
+              </div>
+              <nav className="mt-3 space-y-1">
                 {navItems.map((item) => (
                   <button
                     key={item.id}
@@ -160,48 +168,77 @@ export function WorkspaceShell({
                       setSidebarOpen(false);
                     }}
                     style={item.id === activeTab ? { backgroundColor: accentColor, color: '#111315' } : undefined}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-left ${
                       item.id === activeTab ? 'font-semibold' : 'text-neutral-300 hover:bg-white/10'
                     }`}
                   >
-                    {item.icon}
-                    <span>{item.label}</span>
+                    <span className="shrink-0">{item.icon}</span>
+                    <span className="truncate">{item.label}</span>
                   </button>
                 ))}
               </nav>
             </div>
-            <button
-              type="button"
-              onClick={onBackToWebsite}
-              className="w-full py-2 text-xs font-medium bg-[#202428] rounded-lg text-neutral-200"
-            >
-              Back to Public Website
-            </button>
+            <div className="pt-4 mt-4 border-t border-white/10 space-y-2.5">
+              <div>
+                <label className="block text-[11px] text-neutral-400 mb-1">Switch Role Portal (Demo)</label>
+                <select
+                  disabled={switching}
+                  value={
+                    (['SUPER_ADMIN', 'GYM_OWNER', 'RECEPTIONIST', 'TRAINER', 'MEMBER'].includes(user.role)
+                      ? user.role
+                      : 'MEMBER')
+                  }
+                  onChange={async (e) => {
+                    await handleRoleChange(e);
+                    setSidebarOpen(false);
+                  }}
+                  className="w-full px-2.5 py-2 text-xs bg-[#202428] text-white border border-white/15 rounded-lg focus:outline-none"
+                >
+                  <option value="GYM_OWNER">Gym Owner Dashboard</option>
+                  <option value="SUPER_ADMIN">Super Admin Console</option>
+                  <option value="RECEPTIONIST">Receptionist Desk</option>
+                  <option value="TRAINER">Trainer Workspace</option>
+                  <option value="MEMBER">Member Portal</option>
+                </select>
+              </div>
+              <button
+                type="button"
+                onClick={onBackToWebsite}
+                className="w-full py-2 text-xs font-medium bg-[#202428] rounded-lg text-neutral-200"
+              >
+                Back to Public Website
+              </button>
+            </div>
           </div>
           <div className="flex-1 bg-black/50" onClick={() => setSidebarOpen(false)} />
         </div>
       )}
 
       {/* Main Content Area */}
-      <div className="flex-1 min-w-0 flex flex-col">
-        <header className="h-16 bg-white border-b border-neutral-200 px-6 flex items-center justify-between gap-4 shrink-0 no-print">
-          <div className="flex items-center gap-3 min-w-0">
+      <div className="flex-1 min-w-0 max-w-full flex flex-col">
+        <header className="min-h-16 bg-white border-b border-neutral-200 px-3 sm:px-6 py-2 flex items-center justify-between gap-2 sm:gap-4 shrink-0 no-print">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open navigation"
-              className="lg:hidden p-2 rounded-lg text-neutral-600 hover:bg-neutral-100"
+              className="lg:hidden p-2 rounded-lg text-neutral-600 hover:bg-neutral-100 shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="text-xs text-neutral-500 flex items-center gap-2 truncate">
-              <span className="font-medium text-[#111315]">{portalLabel}</span>
-              <span aria-hidden="true">/</span>
-              <span className="truncate">{activeItem?.label || 'Overview'}</span>
+            <div className="min-w-0">
+              <div className="text-xs text-neutral-500 flex items-center gap-1.5 truncate">
+                <span className="font-medium text-[#111315] truncate">{portalLabel}</span>
+                <span aria-hidden="true" className="hidden sm:inline">/</span>
+                <span className="hidden sm:inline truncate">{activeItem?.label || 'Overview'}</span>
+              </div>
+              <p className="sm:hidden text-[11px] font-medium text-neutral-600 truncate">
+                {user.name} · {ROLE_LABELS[user.role]}
+              </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {headerActions}
             <div className="hidden sm:block text-right pr-2 border-r border-neutral-200">
               <p className="text-xs font-semibold text-[#111315] leading-tight">{user.name}</p>
@@ -212,15 +249,16 @@ export function WorkspaceShell({
             <button
               type="button"
               onClick={onSignOut}
-              className="px-3 py-1.5 text-xs font-medium text-neutral-700 border border-neutral-300 rounded-lg hover:bg-neutral-100 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              aria-label="Sign Out"
+              className="px-2.5 sm:px-3 py-1.5 text-xs font-medium text-neutral-700 border border-neutral-300 rounded-lg hover:bg-neutral-100 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
             >
               <LogOut className="w-3.5 h-3.5" />
-              <span>Sign Out</span>
+              <span className="hidden sm:inline">Sign Out</span>
             </button>
           </div>
         </header>
 
-        <main className="flex-1 p-6 lg:p-8 max-w-[1400px] w-full mx-auto">{children}</main>
+        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-[1400px] w-full mx-auto">{children}</main>
       </div>
     </div>
   );

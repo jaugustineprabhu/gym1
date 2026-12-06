@@ -863,30 +863,32 @@ export function MemberPortal({
               </div>
 
               <div className="bg-white border border-neutral-200 rounded-xl overflow-hidden">
-                <table className="w-full text-left text-sm">
-                  <thead className="bg-[#F5F5F0] text-xs text-neutral-500 border-b border-neutral-200">
-                    <tr>
-                      <th className="py-3 px-5 font-medium">Date</th>
-                      <th className="py-3 px-5 font-medium text-right">Weight</th>
-                      <th className="py-3 px-5 font-medium text-right">BMI</th>
-                      <th className="py-3 px-5 font-medium text-right">Body Fat</th>
-                      <th className="py-3 px-5 font-medium text-right">Muscle</th>
-                      <th className="py-3 px-5 font-medium text-right">Waist</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-neutral-200 font-mono text-xs">
-                    {data.assessments.map((a) => (
-                      <tr key={a.id}>
-                        <td className="py-3 px-5">{a.date}</td>
-                        <td className="py-3 px-5 text-right tabular-nums">{a.weightKg} kg</td>
-                        <td className="py-3 px-5 text-right tabular-nums">{a.bmi}</td>
-                        <td className="py-3 px-5 text-right tabular-nums">{a.bodyFatPercent}%</td>
-                        <td className="py-3 px-5 text-right tabular-nums">{a.muscleMassKg} kg</td>
-                        <td className="py-3 px-5 text-right tabular-nums">{a.waistCm} cm</td>
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[540px] text-left text-sm">
+                    <thead className="bg-[#F5F5F0] text-xs text-neutral-500 border-b border-neutral-200">
+                      <tr>
+                        <th className="py-3 px-4 sm:px-5 font-medium whitespace-nowrap">Date</th>
+                        <th className="py-3 px-4 sm:px-5 font-medium text-right whitespace-nowrap">Weight</th>
+                        <th className="py-3 px-4 sm:px-5 font-medium text-right whitespace-nowrap">BMI</th>
+                        <th className="py-3 px-4 sm:px-5 font-medium text-right whitespace-nowrap">Body Fat</th>
+                        <th className="py-3 px-4 sm:px-5 font-medium text-right whitespace-nowrap">Muscle</th>
+                        <th className="py-3 px-4 sm:px-5 font-medium text-right whitespace-nowrap">Waist</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody className="divide-y divide-neutral-200 font-mono text-xs">
+                      {data.assessments.map((a) => (
+                        <tr key={a.id}>
+                          <td className="py-3 px-4 sm:px-5 whitespace-nowrap">{a.date}</td>
+                          <td className="py-3 px-4 sm:px-5 text-right tabular-nums whitespace-nowrap">{a.weightKg} kg</td>
+                          <td className="py-3 px-4 sm:px-5 text-right tabular-nums whitespace-nowrap">{a.bmi}</td>
+                          <td className="py-3 px-4 sm:px-5 text-right tabular-nums whitespace-nowrap">{a.bodyFatPercent}%</td>
+                          <td className="py-3 px-4 sm:px-5 text-right tabular-nums whitespace-nowrap">{a.muscleMassKg} kg</td>
+                          <td className="py-3 px-4 sm:px-5 text-right tabular-nums whitespace-nowrap">{a.waistCm} cm</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
           )}

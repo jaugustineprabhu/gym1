@@ -90,23 +90,24 @@ export function CheckoutModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111315]/75 backdrop-blur-sm p-4">
-      <div className="w-full max-w-lg bg-white text-[#111315] rounded-xl border border-neutral-200 shadow-2xl overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200 bg-[#F5F5F0]">
-          <div>
-            <p className="text-xs text-neutral-500">USD Billing & Verification</p>
-            <h3 className="text-2xl font-display font-bold uppercase tracking-tight">
-              {receipt ? 'Payment Verified' : plan.name}
-            </h3>
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#111315]/75 backdrop-blur-sm">
+      <div className="flex min-h-full items-start sm:items-center justify-center p-3 sm:p-4">
+        <div className="w-full max-w-lg my-2 sm:my-4 bg-white text-[#111315] rounded-xl border border-neutral-200 shadow-2xl overflow-hidden">
+          <div className="flex items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-neutral-200 bg-[#F5F5F0]">
+            <div className="min-w-0">
+              <p className="text-xs text-neutral-500">USD Billing & Verification</p>
+              <h3 className="text-xl sm:text-2xl font-display font-bold uppercase tracking-tight truncate">
+                {receipt ? 'Payment Verified' : plan.name}
+              </h3>
+            </div>
+            <button
+              onClick={onClose}
+              aria-label="Close checkout"
+              className="p-2 rounded-lg text-neutral-500 hover:bg-neutral-200/70 shrink-0"
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
-          <button
-            onClick={onClose}
-            aria-label="Close checkout"
-            className="p-2 rounded-lg text-neutral-500 hover:bg-neutral-200/70"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
 
         {receipt ? (
           <div className="p-6 space-y-5">
@@ -290,6 +291,7 @@ export function CheckoutModal({
             </button>
           </form>
         )}
+        </div>
       </div>
     </div>
   );

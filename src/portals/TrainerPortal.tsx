@@ -428,32 +428,34 @@ export function TrainerPortal({
                   Salary &amp; Commission Statements (USD)
                 </h3>
               </div>
-              <table className="w-full text-left text-sm">
-                <thead className="bg-[#F5F5F0] text-xs text-neutral-500 border-b border-neutral-200">
-                  <tr>
-                    <th className="py-3 px-5 font-medium">Month</th>
-                    <th className="py-3 px-5 font-medium text-right">Base Salary</th>
-                    <th className="py-3 px-5 font-medium text-right">PT Commissions</th>
-                    <th className="py-3 px-5 font-medium text-right">Total Payout (USD)</th>
-                    <th className="py-3 px-5 font-medium">Status</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-neutral-200">
-                  {data.payroll.map((pr) => (
-                    <tr key={pr.id}>
-                      <td className="py-3 px-5 font-mono text-xs">{pr.month}</td>
-                      <td className="py-3 px-5 text-right font-mono tabular-nums">{formatUsd(pr.baseSalaryUsd)}</td>
-                      <td className="py-3 px-5 text-right font-mono tabular-nums">
-                        {formatUsd(pr.commissionUsd + pr.incentiveUsd)}
-                      </td>
-                      <td className="py-3 px-5 text-right font-mono font-semibold tabular-nums">
-                        {formatUsd(pr.totalUsd)}
-                      </td>
-                      <td className="py-3 px-5 text-xs font-semibold">{pr.status}</td>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[540px] text-left text-sm">
+                  <thead className="bg-[#F5F5F0] text-xs text-neutral-500 border-b border-neutral-200">
+                    <tr>
+                      <th className="py-3 px-4 sm:px-5 font-medium whitespace-nowrap">Month</th>
+                      <th className="py-3 px-4 sm:px-5 font-medium text-right whitespace-nowrap">Base Salary</th>
+                      <th className="py-3 px-4 sm:px-5 font-medium text-right whitespace-nowrap">PT Commissions</th>
+                      <th className="py-3 px-4 sm:px-5 font-medium text-right whitespace-nowrap">Total Payout (USD)</th>
+                      <th className="py-3 px-4 sm:px-5 font-medium whitespace-nowrap">Status</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-neutral-200">
+                    {data.payroll.map((pr) => (
+                      <tr key={pr.id}>
+                        <td className="py-3 px-4 sm:px-5 font-mono text-xs whitespace-nowrap">{pr.month}</td>
+                        <td className="py-3 px-4 sm:px-5 text-right font-mono tabular-nums whitespace-nowrap">{formatUsd(pr.baseSalaryUsd)}</td>
+                        <td className="py-3 px-4 sm:px-5 text-right font-mono tabular-nums whitespace-nowrap">
+                          {formatUsd(pr.commissionUsd + pr.incentiveUsd)}
+                        </td>
+                        <td className="py-3 px-4 sm:px-5 text-right font-mono font-semibold tabular-nums whitespace-nowrap">
+                          {formatUsd(pr.totalUsd)}
+                        </td>
+                        <td className="py-3 px-4 sm:px-5 text-xs font-semibold whitespace-nowrap">{pr.status}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
         </>

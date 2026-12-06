@@ -390,31 +390,33 @@ export function ReceptionistPortal({
                   <span>Print Sheet</span>
                 </button>
               </div>
-              <table className="w-full text-left text-sm">
-                <thead className="bg-[#F5F5F0] text-xs text-neutral-500 border-b border-neutral-200">
-                  <tr>
-                    <th className="py-3 px-5 font-medium">Invoice</th>
-                    <th className="py-3 px-5 font-medium">Member</th>
-                    <th className="py-3 px-5 font-medium">Method</th>
-                    <th className="py-3 px-5 font-medium text-right">Amount (USD)</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-neutral-200">
-                  {data.payments.map((p) => (
-                    <tr key={p.id}>
-                      <td className="py-3 px-5 font-mono text-xs">{p.invoiceNumber}</td>
-                      <td className="py-3 px-5">
-                        <p className="font-medium">{p.userName}</p>
-                        <p className="text-xs text-neutral-500">{p.description}</p>
-                      </td>
-                      <td className="py-3 px-5 font-mono text-xs">{p.gateway}</td>
-                      <td className="py-3 px-5 text-right font-mono font-semibold tabular-nums">
-                        {formatUsd(p.totalUsd)}
-                      </td>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[520px] text-left text-sm">
+                  <thead className="bg-[#F5F5F0] text-xs text-neutral-500 border-b border-neutral-200">
+                    <tr>
+                      <th className="py-3 px-4 sm:px-5 font-medium whitespace-nowrap">Invoice</th>
+                      <th className="py-3 px-4 sm:px-5 font-medium">Member</th>
+                      <th className="py-3 px-4 sm:px-5 font-medium whitespace-nowrap">Method</th>
+                      <th className="py-3 px-4 sm:px-5 font-medium text-right whitespace-nowrap">Amount (USD)</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-neutral-200">
+                    {data.payments.map((p) => (
+                      <tr key={p.id}>
+                        <td className="py-3 px-4 sm:px-5 font-mono text-xs whitespace-nowrap">{p.invoiceNumber}</td>
+                        <td className="py-3 px-4 sm:px-5">
+                          <p className="font-medium whitespace-nowrap">{p.userName}</p>
+                          <p className="text-xs text-neutral-500">{p.description}</p>
+                        </td>
+                        <td className="py-3 px-4 sm:px-5 font-mono text-xs whitespace-nowrap">{p.gateway}</td>
+                        <td className="py-3 px-4 sm:px-5 text-right font-mono font-semibold tabular-nums whitespace-nowrap">
+                          {formatUsd(p.totalUsd)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
 

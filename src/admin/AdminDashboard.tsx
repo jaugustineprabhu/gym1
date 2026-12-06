@@ -373,7 +373,7 @@ export function AdminDashboard({
             aria-label="Filter dashboard branch"
             value={branchId}
             onChange={(e) => setBranchId(e.target.value)}
-            className="px-3 py-1.5 text-xs font-medium bg-[#F5F5F0] border border-neutral-300 rounded-lg focus:outline-none"
+            className="max-w-[125px] sm:max-w-none truncate px-2.5 sm:px-3 py-1.5 text-xs font-medium bg-[#F5F5F0] border border-neutral-300 rounded-lg focus:outline-none"
           >
             <option value="ALL">All Branches</option>
             {data?.branches.map((b) => (
@@ -492,39 +492,41 @@ export function AdminDashboard({
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Trainer performance */}
-                <div className="lg:col-span-6 bg-white border border-neutral-200 rounded-xl overflow-hidden">
-                  <div className="px-5 py-4 border-b border-neutral-200">
+                <div className="lg:col-span-6 min-w-0 bg-white border border-neutral-200 rounded-xl overflow-hidden">
+                  <div className="px-4 sm:px-5 py-4 border-b border-neutral-200">
                     <h3 className="text-lg font-display font-bold uppercase tracking-tight">
                       Top Trainers &amp; Session Revenue
                     </h3>
                   </div>
-                  <table className="w-full text-left text-sm">
-                    <thead className="bg-[#F5F5F0] text-xs text-neutral-500 border-b border-neutral-200">
-                      <tr>
-                        <th className="py-2.5 px-5 font-medium">Coach</th>
-                        <th className="py-2.5 px-5 font-medium text-right">Bookings</th>
-                        <th className="py-2.5 px-5 font-medium text-right">Rating</th>
-                        <th className="py-2.5 px-5 font-medium text-right">Revenue (USD)</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-neutral-200">
-                      {data.analytics.topTrainers.map((t) => (
-                        <tr key={t.name} className="hover:bg-neutral-50">
-                          <td className="py-3 px-5 font-medium">{t.name}</td>
-                          <td className="py-3 px-5 text-right font-mono tabular-nums">{t.bookings}</td>
-                          <td className="py-3 px-5 text-right font-mono tabular-nums">{t.rating.toFixed(2)}</td>
-                          <td className="py-3 px-5 text-right font-mono font-semibold tabular-nums">
-                            {formatUsd(t.revenueUsd)}
-                          </td>
+                  <div className="overflow-x-auto">
+                    <table className="w-full min-w-[460px] text-left text-sm">
+                      <thead className="bg-[#F5F5F0] text-xs text-neutral-500 border-b border-neutral-200">
+                        <tr>
+                          <th className="py-2.5 px-4 sm:px-5 font-medium">Coach</th>
+                          <th className="py-2.5 px-4 sm:px-5 font-medium text-right whitespace-nowrap">Bookings</th>
+                          <th className="py-2.5 px-4 sm:px-5 font-medium text-right whitespace-nowrap">Rating</th>
+                          <th className="py-2.5 px-4 sm:px-5 font-medium text-right whitespace-nowrap">Revenue (USD)</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody className="divide-y divide-neutral-200">
+                        {data.analytics.topTrainers.map((t) => (
+                          <tr key={t.name} className="hover:bg-neutral-50">
+                            <td className="py-3 px-4 sm:px-5 font-medium whitespace-nowrap">{t.name}</td>
+                            <td className="py-3 px-4 sm:px-5 text-right font-mono tabular-nums whitespace-nowrap">{t.bookings}</td>
+                            <td className="py-3 px-4 sm:px-5 text-right font-mono tabular-nums whitespace-nowrap">{t.rating.toFixed(2)}</td>
+                            <td className="py-3 px-4 sm:px-5 text-right font-mono font-semibold tabular-nums whitespace-nowrap">
+                              {formatUsd(t.revenueUsd)}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
 
                 {/* Retention / Inactive >15 days alert */}
-                <div className="lg:col-span-6 bg-white border border-neutral-200 rounded-xl overflow-hidden">
-                  <div className="px-5 py-4 border-b border-neutral-200 flex items-center justify-between">
+                <div className="lg:col-span-6 min-w-0 bg-white border border-neutral-200 rounded-xl overflow-hidden">
+                  <div className="px-4 sm:px-5 py-4 border-b border-neutral-200 flex items-center justify-between">
                     <div>
                       <h3 className="text-lg font-display font-bold uppercase tracking-tight">
                         Retention Watch: Inactive 15+ Days
@@ -532,36 +534,38 @@ export function AdminDashboard({
                       <p className="text-xs text-neutral-500">Recommended for WhatsApp / concierge outreach</p>
                     </div>
                   </div>
-                  <table className="w-full text-left text-sm">
-                    <thead className="bg-[#F5F5F0] text-xs text-neutral-500 border-b border-neutral-200">
-                      <tr>
-                        <th className="py-2.5 px-5 font-medium">Member</th>
-                        <th className="py-2.5 px-5 font-medium">Last Check-In</th>
-                        <th className="py-2.5 px-5 font-medium text-right">Days Inactive</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-neutral-200">
-                      {data.analytics.inactiveMembers.map((m) => (
-                        <tr key={m.id} className="hover:bg-neutral-50">
-                          <td className="py-3 px-5">
-                            <p className="font-medium">{m.name}</p>
-                            <p className="text-xs text-neutral-500">{m.email}</p>
-                          </td>
-                          <td className="py-3 px-5 font-mono text-xs tabular-nums">{m.lastVisitDate}</td>
-                          <td className="py-3 px-5 text-right font-mono font-semibold text-amber-700 tabular-nums">
-                            {m.daysInactive} days
-                          </td>
-                        </tr>
-                      ))}
-                      {data.analytics.inactiveMembers.length === 0 && (
+                  <div className="overflow-x-auto">
+                    <table className="w-full min-w-[440px] text-left text-sm">
+                      <thead className="bg-[#F5F5F0] text-xs text-neutral-500 border-b border-neutral-200">
                         <tr>
-                          <td colSpan={3} className="py-6 text-center text-xs text-neutral-500">
-                            All members visited within the last 15 days.
-                          </td>
+                          <th className="py-2.5 px-4 sm:px-5 font-medium">Member</th>
+                          <th className="py-2.5 px-4 sm:px-5 font-medium whitespace-nowrap">Last Check-In</th>
+                          <th className="py-2.5 px-4 sm:px-5 font-medium text-right whitespace-nowrap">Days Inactive</th>
                         </tr>
-                      )}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody className="divide-y divide-neutral-200">
+                        {data.analytics.inactiveMembers.map((m) => (
+                          <tr key={m.id} className="hover:bg-neutral-50">
+                            <td className="py-3 px-4 sm:px-5">
+                              <p className="font-medium whitespace-nowrap">{m.name}</p>
+                              <p className="text-xs text-neutral-500">{m.email}</p>
+                            </td>
+                            <td className="py-3 px-4 sm:px-5 font-mono text-xs tabular-nums whitespace-nowrap">{m.lastVisitDate}</td>
+                            <td className="py-3 px-4 sm:px-5 text-right font-mono font-semibold text-amber-700 tabular-nums whitespace-nowrap">
+                              {m.daysInactive} days
+                            </td>
+                          </tr>
+                        ))}
+                        {data.analytics.inactiveMembers.length === 0 && (
+                          <tr>
+                            <td colSpan={3} className="py-6 text-center text-xs text-neutral-500">
+                              All members visited within the last 15 days.
+                            </td>
+                          </tr>
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </div>
             </div>

@@ -86,25 +86,26 @@ export function AuthModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111315]/75 backdrop-blur-sm p-4">
-      <div className="w-full max-w-4xl bg-[#F5F5F0] text-[#111315] rounded-xl overflow-hidden shadow-2xl border border-[#111315]/15 grid grid-cols-1 lg:grid-cols-12">
-        {/* Left: Standard Credential Sign In / Register */}
-        <div className="lg:col-span-7 p-6 sm:p-8 bg-white">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <p className="text-xs font-medium text-neutral-500">Account Access</p>
-              <h2 className="text-3xl font-bold tracking-tight uppercase mt-0.5">
-                {mode === 'login' ? `Sign in to ${brandName}` : `Create Member Account`}
-              </h2>
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#111315]/75 backdrop-blur-sm">
+      <div className="flex min-h-full items-start sm:items-center justify-center p-3 sm:p-4">
+        <div className="w-full max-w-4xl my-2 sm:my-4 bg-[#F5F5F0] text-[#111315] rounded-xl overflow-hidden shadow-2xl border border-[#111315]/15 grid grid-cols-1 lg:grid-cols-12">
+          {/* Left: Standard Credential Sign In / Register */}
+          <div className="lg:col-span-7 p-5 sm:p-8 bg-white min-w-0">
+            <div className="flex items-start justify-between gap-3 mb-5 sm:mb-6">
+              <div className="min-w-0">
+                <p className="text-xs font-medium text-neutral-500">Account Access</p>
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight uppercase mt-0.5 leading-tight">
+                  {mode === 'login' ? `Sign in to ${brandName}` : `Create Member Account`}
+                </h2>
+              </div>
+              <button
+                onClick={onClose}
+                aria-label="Close sign in dialog"
+                className="p-2 rounded-lg text-neutral-500 hover:text-[#111315] hover:bg-neutral-100 transition-colors shrink-0"
+              >
+                <X className="w-5 h-5" />
+              </button>
             </div>
-            <button
-              onClick={onClose}
-              aria-label="Close sign in dialog"
-              className="p-2 rounded-lg text-neutral-500 hover:text-[#111315] hover:bg-neutral-100 transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
 
           <div className="inline-flex p-1 bg-neutral-100 rounded-lg mb-6">
             <button
@@ -261,6 +262,7 @@ export function AuthModal({
           <p className="mt-6 text-[11px] text-neutral-500 border-t border-white/10 pt-4">
             Demonstration mode records persist locally in the MERN backend store until reset.
           </p>
+        </div>
         </div>
       </div>
     </div>
