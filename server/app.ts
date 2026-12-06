@@ -21,6 +21,18 @@ function getAllowedOrigins(): Set<string> {
   return new Set(configured);
 }
 
+function isOriginAllowed(origin: string | undefined, allowedOrigins: Set<string>): boolean {
+  if (!origin) return true;
+  const normalized = origin.replace(/\/+$/, '');
+  return (
+    allowedOrigins.has(normalized) ||
+    normalized.startsWith('http://localhost:') ||
+    normalized.startsWith('http://127.0.0.1:') ||
+    (normalized.startsWith('https://') && normalized.endsWith('.run.app')) ||
+    (normalized.startsWith('https://') && normalized.endsWith('--gym1980.netlify.app'))
+  );
+}
+
 /**
  * Shared Express application factory used by both:
  * 1. Netlify Serverless Function (`netlify/functions/api.ts`) — NO app.listen()
@@ -50,14 +62,7 @@ export function createExpressApp(): Express {
   app.use(
     cors({
       origin: (origin, callback) => {
-        if (!origin) return callback(null, true);
-        const normalized = origin.replace(/\/+$/, '');
-        if (
-          allowedOrigins.has(normalized) ||
-          normalized.startsWith('http://localhost:') ||
-          normalized.startsWith('http://127.0.0.1:') ||
-          (normalized.startsWith('https://') && normalized.endsWith('.run.app'))
-        ) {
+        if (isOriginAllowed(origin, allowedOrigins)) {
           return callback(null, true);
         }
         return callback(null, false);
@@ -86,9 +91,65 @@ export function createExpressApp(): Express {
     next();
   });
 
-  // Verified health endpoint — only reports database: "connected" after real MongoDB ping
-  app.get('/api/health', async (_req, res) => {
-    const dbHealth = await checkDatabaseHealth();
+  // Verified health & connection diagnostics endpoint (/api/health and /api/diagnostics)
+  const handleHealthDiagnostics = async (req: Request, res: express.Response) => {
+    const forceRetry = req.query.refresh === '1' || req.query.refresh === 'true';
+    const dbHealth = await checkDatabaseHealth(forceRetry);
+
+    const requestOriginHeader = typeof req.headers.origin === 'string' ? req.headers.origin : undefined;
+    const forwardedHost =
+      (typeof req.headers['x-forwarded-host'] === 'string' ? req.headers['x-forwarded-host'] : undefined) ||
+      req.headers.host ||
+      null;
+    const forwardedProto =
+      (typeof req.headers['x-forwarded-proto'] === 'string' ? req.headers['x-forwarded-proto'] : undefined) ||
+      req.protocol ||
+      'http';
+    const inferredOrigin = forwardedHost ? `${forwardedProto}://${forwardedHost}` : null;
+    const testedOrigin = requestOriginHeader || inferredOrigin || undefined;
+    const originAllowed = isOriginAllowed(testedOrigin, allowedOrigins);
+    const isNetlifyRuntime = Boolean(
+      process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.LAMBDA_TASK_ROOT
+    );
+
+    const checklist: { check: string; status: 'pass' | 'warn' | 'fail'; detail: string }[] = [
+      {
+        check: 'API Serverless Routing',
+        status: 'pass',
+        detail: isNetlifyRuntime
+          ? 'Handled by Netlify Serverless Function returning JSON.'
+          : 'Handled by local Express server returning JSON.',
+      },
+      {
+        check: 'CORS Origin Verification',
+        status: originAllowed ? 'pass' : 'fail',
+        detail: originAllowed
+          ? `Origin "${testedOrigin || 'same-origin'}" is verified and allowed.`
+          : `Origin "${testedOrigin}" is blocked by CORS. Add it to CORS_ORIGINS or FRONTEND_URL in Netlify env vars.`,
+      },
+      {
+        check: 'MONGODB_URI Environment Variable',
+        status: dbHealth.diagnostics.configured
+          ? dbHealth.diagnostics.validFormat
+            ? 'pass'
+            : 'fail'
+          : 'warn',
+        detail: !dbHealth.diagnostics.configured
+          ? 'MONGODB_URI is not set; running on temporary local/tmp store.'
+          : dbHealth.diagnostics.validFormat
+            ? `Configured (${dbHealth.diagnostics.maskedUri}).`
+            : 'MONGODB_URI is set but has an invalid format.',
+      },
+      {
+        check: 'MongoDB Atlas Connectivity',
+        status: dbHealth.connected ? 'pass' : dbHealth.diagnostics.configured ? 'fail' : 'warn',
+        detail: dbHealth.connected
+          ? `Connected and ping verified in ${dbHealth.diagnostics.pingMs}ms.`
+          : dbHealth.hint || 'Not connected to MongoDB Atlas.',
+      },
+    ];
+
+    res.setHeader('Cache-Control', 'no-store');
     res.json({
       success: true,
       status: 'ok',
@@ -96,8 +157,39 @@ export function createExpressApp(): Express {
       database: dbHealth.status,
       currency: 'USD',
       ...(dbHealth.hint ? { hint: dbHealth.hint } : {}),
+      diagnostics: {
+        timestamp: new Date().toISOString(),
+        runtime: isNetlifyRuntime ? 'netlify-functions' : 'node-server',
+        nodeVersion: process.version,
+        mongodb: dbHealth.diagnostics,
+        origin: {
+          requestOrigin: requestOriginHeader || null,
+          inferredOrigin,
+          requestHost: forwardedHost,
+          requestProtocol: forwardedProto,
+          requestPath: req.originalUrl,
+          originAllowed,
+          allowedOrigins: Array.from(allowedOrigins),
+          allowedOriginPatterns: ['http://localhost:*', 'http://127.0.0.1:*', 'https://*.run.app', 'https://*--gym1980.netlify.app'],
+        },
+        environment: {
+          MONGODB_URI: Boolean((process.env.MONGODB_URI || '').trim()),
+          JWT_SECRET: Boolean((process.env.JWT_SECRET || '').trim()),
+          FRONTEND_URL: Boolean((process.env.FRONTEND_URL || '').trim()),
+          CORS_ORIGINS: Boolean((process.env.CORS_ORIGINS || '').trim()),
+          APP_URL: Boolean((process.env.APP_URL || '').trim()),
+          GEMINI_API_KEY: Boolean((process.env.GEMINI_API_KEY || '').trim()),
+          STRIPE_SECRET_KEY: Boolean((process.env.STRIPE_SECRET_KEY || '').trim()),
+          RAZORPAY_KEY_ID: Boolean((process.env.RAZORPAY_KEY_ID || '').trim()),
+          PAYPAL_CLIENT_ID: Boolean((process.env.PAYPAL_CLIENT_ID || '').trim()),
+        },
+        netlifyChecklist: checklist,
+      },
     });
-  });
+  };
+
+  app.get('/api/health', handleHealthDiagnostics);
+  app.get('/api/diagnostics', handleHealthDiagnostics);
 
   // Mount full FITNEX PRO REST API routes
   app.use('/api', apiRouter);

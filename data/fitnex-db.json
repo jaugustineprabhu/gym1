@@ -1,4 +1,5 @@
 {
+  "seedPasswordVersion": 2,
   "brand": {
     "id": "gym_fitnex_pro_01",
     "businessName": "FITNEX PRO",
@@ -23,7 +24,7 @@
       "managerName": "Elena Rostova",
       "hours": "05:00 – 23:00 Daily",
       "maxCapacity": 140,
-      "currentOccupancy": 63,
+      "currentOccupancy": 68,
       "monthlyRevenueUsd": 24850,
       "activeMembers": 312
     },
@@ -72,7 +73,7 @@
       "streakDays": 22,
       "lastVisitDate": "2026-12-05",
       "createdAt": "2025-01-10T09:00:00Z",
-      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+      "passwordHash": "7c3788e58fd671ab2b5983a965249d8c:9188e8a060fd95706b4227e8abe1c51594a6457ed737243d8c71dce378bffeb3697223098b8717a69553d78e69f59556b7da97399d92e35e88d901af790dd6d1"
     },
     {
       "id": "usr_owner",
@@ -89,7 +90,7 @@
       "streakDays": 19,
       "lastVisitDate": "2026-12-05",
       "createdAt": "2025-01-12T09:00:00Z",
-      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+      "passwordHash": "7c3788e58fd671ab2b5983a965249d8c:9188e8a060fd95706b4227e8abe1c51594a6457ed737243d8c71dce378bffeb3697223098b8717a69553d78e69f59556b7da97399d92e35e88d901af790dd6d1"
     },
     {
       "id": "usr_reception",
@@ -106,7 +107,7 @@
       "streakDays": 12,
       "lastVisitDate": "2026-12-05",
       "createdAt": "2025-03-04T09:00:00Z",
-      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+      "passwordHash": "7c3788e58fd671ab2b5983a965249d8c:9188e8a060fd95706b4227e8abe1c51594a6457ed737243d8c71dce378bffeb3697223098b8717a69553d78e69f59556b7da97399d92e35e88d901af790dd6d1"
     },
     {
       "id": "usr_trainer_1",
@@ -137,7 +138,7 @@
       "streakDays": 34,
       "lastVisitDate": "2026-12-05",
       "createdAt": "2025-02-01T08:00:00Z",
-      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+      "passwordHash": "7c3788e58fd671ab2b5983a965249d8c:9188e8a060fd95706b4227e8abe1c51594a6457ed737243d8c71dce378bffeb3697223098b8717a69553d78e69f59556b7da97399d92e35e88d901af790dd6d1"
     },
     {
       "id": "usr_trainer_2",
@@ -167,7 +168,7 @@
       "streakDays": 28,
       "lastVisitDate": "2026-12-05",
       "createdAt": "2025-02-14T08:00:00Z",
-      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+      "passwordHash": "7c3788e58fd671ab2b5983a965249d8c:9188e8a060fd95706b4227e8abe1c51594a6457ed737243d8c71dce378bffeb3697223098b8717a69553d78e69f59556b7da97399d92e35e88d901af790dd6d1"
     },
     {
       "id": "usr_trainer_3",
@@ -197,7 +198,7 @@
       "streakDays": 17,
       "lastVisitDate": "2026-12-04",
       "createdAt": "2025-03-11T08:00:00Z",
-      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+      "passwordHash": "7c3788e58fd671ab2b5983a965249d8c:9188e8a060fd95706b4227e8abe1c51594a6457ed737243d8c71dce378bffeb3697223098b8717a69553d78e69f59556b7da97399d92e35e88d901af790dd6d1"
     },
     {
       "id": "usr_trainer_4",
@@ -227,7 +228,7 @@
       "streakDays": 14,
       "lastVisitDate": "2026-12-05",
       "createdAt": "2025-04-02T08:00:00Z",
-      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+      "passwordHash": "7c3788e58fd671ab2b5983a965249d8c:9188e8a060fd95706b4227e8abe1c51594a6457ed737243d8c71dce378bffeb3697223098b8717a69553d78e69f59556b7da97399d92e35e88d901af790dd6d1"
     },
     {
       "id": "usr_member_1",
@@ -245,7 +246,7 @@
       "streakDays": 11,
       "lastVisitDate": "2026-12-05",
       "createdAt": "2025-09-10T10:15:00Z",
-      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+      "passwordHash": "7c3788e58fd671ab2b5983a965249d8c:9188e8a060fd95706b4227e8abe1c51594a6457ed737243d8c71dce378bffeb3697223098b8717a69553d78e69f59556b7da97399d92e35e88d901af790dd6d1"
     },
     {
       "id": "usr_member_2",
@@ -261,7 +262,7 @@
       "streakDays": 6,
       "lastVisitDate": "2026-12-04",
       "createdAt": "2025-08-22T14:20:00Z",
-      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+      "passwordHash": "7c3788e58fd671ab2b5983a965249d8c:9188e8a060fd95706b4227e8abe1c51594a6457ed737243d8c71dce378bffeb3697223098b8717a69553d78e69f59556b7da97399d92e35e88d901af790dd6d1"
     },
     {
       "id": "usr_member_3",
@@ -277,7 +278,7 @@
       "streakDays": 0,
       "lastVisitDate": "2026-11-12",
       "createdAt": "2025-07-03T11:00:00Z",
-      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+      "passwordHash": "7c3788e58fd671ab2b5983a965249d8c:9188e8a060fd95706b4227e8abe1c51594a6457ed737243d8c71dce378bffeb3697223098b8717a69553d78e69f59556b7da97399d92e35e88d901af790dd6d1"
     },
     {
       "id": "usr_member_4",
@@ -293,7 +294,7 @@
       "streakDays": 0,
       "lastVisitDate": "2026-11-16",
       "createdAt": "2025-10-01T09:30:00Z",
-      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+      "passwordHash": "7c3788e58fd671ab2b5983a965249d8c:9188e8a060fd95706b4227e8abe1c51594a6457ed737243d8c71dce378bffeb3697223098b8717a69553d78e69f59556b7da97399d92e35e88d901af790dd6d1"
     },
     {
       "id": "usr_member_5",
@@ -309,7 +310,7 @@
       "streakDays": 0,
       "lastVisitDate": "2026-11-08",
       "createdAt": "2025-05-19T16:40:00Z",
-      "passwordHash": "dde62bb662a9fc008cd83389ee52ad46:be7a9e816de6fb32f9507003741d1ecfcbf6116022e3d022fe19248b1e8e6b736584d1a7f865cab9e4b8ba22c258d49a30f4b42fabedb287fc5d2dc4f7318dcf"
+      "passwordHash": "7c3788e58fd671ab2b5983a965249d8c:9188e8a060fd95706b4227e8abe1c51594a6457ed737243d8c71dce378bffeb3697223098b8717a69553d78e69f59556b7da97399d92e35e88d901af790dd6d1"
     },
     {
       "id": "usr_f0539b43",
@@ -406,6 +407,86 @@
       "lastVisitDate": "2026-12-05",
       "createdAt": "2026-12-05T23:16:02.106Z",
       "passwordHash": "af1b3f22ff9331af5911259b33070a2c:0c379423b1dc80615a7c4f6f581a93bd11ad40c0e574afd19b7dc5524dcadf6ab7cf91611242799671118e64e4558f9e27478f3bc5acabb01305ca42f39b6486"
+    },
+    {
+      "id": "usr_5198395c",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "role": "MEMBER",
+      "name": "Test Athlete",
+      "email": "autotest.mxb1cod0@fitnexpro.test",
+      "phone": "+1-212-555-0144",
+      "memberCode": "FNX-MEM-1118",
+      "referralCode": "TESTA1118",
+      "loyaltyPoints": 290,
+      "streakDays": 2,
+      "lastVisitDate": "2026-12-05",
+      "createdAt": "2026-12-05T23:20:26.447Z",
+      "passwordHash": "748d7ea8e05e7234ff54d3622b4df7a3:e29db41f32f68c728e8723f1a7fb32ba49c09fe6c5aa17ea91c059afd6db1979b730638d52c1eb4a12320128215956e592b6f2d4336fd5224bcb5a63ce6eea51"
+    },
+    {
+      "id": "usr_f4278b55",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "role": "MEMBER",
+      "name": "Test Athlete",
+      "email": "autotest.mxb3dhfc@fitnexpro.test",
+      "phone": "+1-212-555-0144",
+      "memberCode": "FNX-MEM-1119",
+      "referralCode": "TESTA1119",
+      "loyaltyPoints": 290,
+      "streakDays": 2,
+      "lastVisitDate": "2026-12-06",
+      "createdAt": "2026-12-06T00:17:03.309Z",
+      "passwordHash": "073e9cc322bf15044121ad4fc2debab9:bd3f354383379d6b2752ae1a9ff99029feeb838ca51b3e032328a984c443c783455051ec173b3a3917bc76d31d8beef4dead32afdcbd388791460bb54d71f2db"
+    },
+    {
+      "id": "usr_50384998",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "role": "MEMBER",
+      "name": "Test Athlete",
+      "email": "autotest.mxb3gsg8@fitnexpro.test",
+      "phone": "+1-212-555-0144",
+      "memberCode": "FNX-MEM-1120",
+      "referralCode": "TESTA1120",
+      "loyaltyPoints": 290,
+      "streakDays": 2,
+      "lastVisitDate": "2026-12-06",
+      "createdAt": "2026-12-06T00:19:37.641Z",
+      "passwordHash": "af3ea29b6e728bd3aab8eae4f8a20842:4fb795a893947e9ab243f726d25c400eebf250db1f2f0cd1d4c4bbb4028da0cbf59aaf9ba1c9be0007bf7575ac0dd5907c7c6bd0e9d633049f1b769ae7376ee5"
+    },
+    {
+      "id": "usr_a2f32b2a",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "role": "MEMBER",
+      "name": "Test Athlete",
+      "email": "autotest.mxb3hquv@fitnexpro.test",
+      "phone": "+1-212-555-0144",
+      "memberCode": "FNX-MEM-1121",
+      "referralCode": "TESTA1121",
+      "loyaltyPoints": 290,
+      "streakDays": 2,
+      "lastVisitDate": "2026-12-06",
+      "createdAt": "2026-12-06T00:20:22.150Z",
+      "passwordHash": "f64578a3de8bd6ad197167e9cdda2128:78a598efba70bf5883a9a4c7d7fe4d87a8c3c59700057d19841b0c669f43e64075559703e2a7e4b02c25553c46de88f5242619f005184f4a8e608b4007dc65e1"
+    },
+    {
+      "id": "usr_4f376250",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "role": "MEMBER",
+      "name": "Test Athlete",
+      "email": "autotest.mxb3m68c@fitnexpro.test",
+      "phone": "+1-212-555-0144",
+      "memberCode": "FNX-MEM-1122",
+      "referralCode": "TESTA1122",
+      "loyaltyPoints": 290,
+      "streakDays": 2,
+      "lastVisitDate": "2026-12-06",
+      "createdAt": "2026-12-06T00:23:48.741Z",
+      "passwordHash": "6bb2e96e0531c90a633580dca4ab8a14:20dc46d13576d96b2971894973e38536d6fbe88aeb5f3ba3799fc0ef435ca99fc615a4497cd44ca6c447698c99488f94f350861219919a97b9a8551609f01198"
     }
   ],
   "plans": [
@@ -524,6 +605,146 @@
     }
   ],
   "memberships": [
+    {
+      "id": "mem_be4965c3",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "userId": "usr_4f376250",
+      "userName": "Test Athlete",
+      "planId": "plan_starter",
+      "planName": "Starter Membership",
+      "status": "ACTIVE",
+      "startDate": "2026-12-06",
+      "endDate": "2027-01-05",
+      "pricePaidUsd": 47.74,
+      "autoRenew": true
+    },
+    {
+      "id": "mem_4f36e2e5",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "userId": "usr_4f376250",
+      "userName": "Test Athlete",
+      "planId": "plan_starter",
+      "planName": "Starter Membership",
+      "status": "CANCELLED",
+      "startDate": "2026-12-06",
+      "endDate": "2027-01-05",
+      "pricePaidUsd": 47.74,
+      "autoRenew": true
+    },
+    {
+      "id": "mem_c4ba010c",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "userId": "usr_a2f32b2a",
+      "userName": "Test Athlete",
+      "planId": "plan_starter",
+      "planName": "Starter Membership",
+      "status": "ACTIVE",
+      "startDate": "2026-12-06",
+      "endDate": "2027-01-05",
+      "pricePaidUsd": 47.74,
+      "autoRenew": true
+    },
+    {
+      "id": "mem_3088f762",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "userId": "usr_a2f32b2a",
+      "userName": "Test Athlete",
+      "planId": "plan_starter",
+      "planName": "Starter Membership",
+      "status": "CANCELLED",
+      "startDate": "2026-12-06",
+      "endDate": "2027-01-05",
+      "pricePaidUsd": 47.74,
+      "autoRenew": true
+    },
+    {
+      "id": "mem_2e9e4ca3",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "userId": "usr_50384998",
+      "userName": "Test Athlete",
+      "planId": "plan_starter",
+      "planName": "Starter Membership",
+      "status": "ACTIVE",
+      "startDate": "2026-12-06",
+      "endDate": "2027-01-05",
+      "pricePaidUsd": 47.74,
+      "autoRenew": true
+    },
+    {
+      "id": "mem_365e948e",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "userId": "usr_50384998",
+      "userName": "Test Athlete",
+      "planId": "plan_starter",
+      "planName": "Starter Membership",
+      "status": "CANCELLED",
+      "startDate": "2026-12-06",
+      "endDate": "2027-01-05",
+      "pricePaidUsd": 47.74,
+      "autoRenew": true
+    },
+    {
+      "id": "mem_06dd67cd",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "userId": "usr_f4278b55",
+      "userName": "Test Athlete",
+      "planId": "plan_starter",
+      "planName": "Starter Membership",
+      "status": "ACTIVE",
+      "startDate": "2026-12-06",
+      "endDate": "2027-01-05",
+      "pricePaidUsd": 47.74,
+      "autoRenew": true
+    },
+    {
+      "id": "mem_8ee01442",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "userId": "usr_f4278b55",
+      "userName": "Test Athlete",
+      "planId": "plan_starter",
+      "planName": "Starter Membership",
+      "status": "CANCELLED",
+      "startDate": "2026-12-06",
+      "endDate": "2027-01-05",
+      "pricePaidUsd": 47.74,
+      "autoRenew": true
+    },
+    {
+      "id": "mem_d8160e24",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "userId": "usr_5198395c",
+      "userName": "Test Athlete",
+      "planId": "plan_starter",
+      "planName": "Starter Membership",
+      "status": "ACTIVE",
+      "startDate": "2026-12-05",
+      "endDate": "2027-01-04",
+      "pricePaidUsd": 47.74,
+      "autoRenew": true
+    },
+    {
+      "id": "mem_a882202b",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "userId": "usr_5198395c",
+      "userName": "Test Athlete",
+      "planId": "plan_starter",
+      "planName": "Starter Membership",
+      "status": "CANCELLED",
+      "startDate": "2026-12-05",
+      "endDate": "2027-01-04",
+      "pricePaidUsd": 47.74,
+      "autoRenew": true
+    },
     {
       "id": "mem_fc349e25",
       "gymId": "gym_fitnex_pro_01",
@@ -722,6 +943,196 @@
     }
   ],
   "payments": [
+    {
+      "id": "pay_c786ff29",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "invoiceNumber": "INV-2026-1033",
+      "userId": "usr_4f376250",
+      "userName": "Test Athlete",
+      "description": "Starter Membership (Monthly) [ord_stripe_2293df741641]",
+      "amountUsd": 44,
+      "taxUsd": 3.74,
+      "discountUsd": 0,
+      "totalUsd": 47.74,
+      "transactionCurrency": "USD",
+      "transactionAmount": 47.74,
+      "exchangeRateToUsd": 1,
+      "gateway": "STRIPE",
+      "status": "VERIFIED",
+      "createdAt": "2026-12-06T00:23:49.062Z"
+    },
+    {
+      "id": "pay_a2cb264b",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "invoiceNumber": "INV-2026-1032",
+      "userId": "usr_4f376250",
+      "userName": "Test Athlete",
+      "description": "Starter Membership (Monthly)",
+      "amountUsd": 44,
+      "taxUsd": 3.74,
+      "discountUsd": 0,
+      "totalUsd": 47.74,
+      "transactionCurrency": "INR",
+      "transactionAmount": 4010.16,
+      "exchangeRateToUsd": 0.011905,
+      "gateway": "RAZORPAY",
+      "status": "VERIFIED",
+      "createdAt": "2026-12-06T00:23:48.969Z"
+    },
+    {
+      "id": "pay_49eda4f5",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "invoiceNumber": "INV-2026-1031",
+      "userId": "usr_a2f32b2a",
+      "userName": "Test Athlete",
+      "description": "Starter Membership (Monthly) [ord_stripe_ed0d3ffd6f43]",
+      "amountUsd": 44,
+      "taxUsd": 3.74,
+      "discountUsd": 0,
+      "totalUsd": 47.74,
+      "transactionCurrency": "USD",
+      "transactionAmount": 47.74,
+      "exchangeRateToUsd": 1,
+      "gateway": "STRIPE",
+      "status": "VERIFIED",
+      "createdAt": "2026-12-06T00:20:22.412Z"
+    },
+    {
+      "id": "pay_a5442fa2",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "invoiceNumber": "INV-2026-1030",
+      "userId": "usr_a2f32b2a",
+      "userName": "Test Athlete",
+      "description": "Starter Membership (Monthly)",
+      "amountUsd": 44,
+      "taxUsd": 3.74,
+      "discountUsd": 0,
+      "totalUsd": 47.74,
+      "transactionCurrency": "INR",
+      "transactionAmount": 4010.16,
+      "exchangeRateToUsd": 0.011905,
+      "gateway": "RAZORPAY",
+      "status": "VERIFIED",
+      "createdAt": "2026-12-06T00:20:22.349Z"
+    },
+    {
+      "id": "pay_f2515f2d",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "invoiceNumber": "INV-2026-1029",
+      "userId": "usr_50384998",
+      "userName": "Test Athlete",
+      "description": "Starter Membership (Monthly) [ord_stripe_7fd85b8f1da5]",
+      "amountUsd": 44,
+      "taxUsd": 3.74,
+      "discountUsd": 0,
+      "totalUsd": 47.74,
+      "transactionCurrency": "USD",
+      "transactionAmount": 47.74,
+      "exchangeRateToUsd": 1,
+      "gateway": "STRIPE",
+      "status": "VERIFIED",
+      "createdAt": "2026-12-06T00:19:37.981Z"
+    },
+    {
+      "id": "pay_f8ed7267",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "invoiceNumber": "INV-2026-1028",
+      "userId": "usr_50384998",
+      "userName": "Test Athlete",
+      "description": "Starter Membership (Monthly)",
+      "amountUsd": 44,
+      "taxUsd": 3.74,
+      "discountUsd": 0,
+      "totalUsd": 47.74,
+      "transactionCurrency": "INR",
+      "transactionAmount": 4010.16,
+      "exchangeRateToUsd": 0.011905,
+      "gateway": "RAZORPAY",
+      "status": "VERIFIED",
+      "createdAt": "2026-12-06T00:19:37.880Z"
+    },
+    {
+      "id": "pay_d3235e20",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "invoiceNumber": "INV-2026-1027",
+      "userId": "usr_f4278b55",
+      "userName": "Test Athlete",
+      "description": "Starter Membership (Monthly) [ord_stripe_9707a6f17cbd]",
+      "amountUsd": 44,
+      "taxUsd": 3.74,
+      "discountUsd": 0,
+      "totalUsd": 47.74,
+      "transactionCurrency": "USD",
+      "transactionAmount": 47.74,
+      "exchangeRateToUsd": 1,
+      "gateway": "STRIPE",
+      "status": "VERIFIED",
+      "createdAt": "2026-12-06T00:17:03.637Z"
+    },
+    {
+      "id": "pay_6b4ed6ff",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "invoiceNumber": "INV-2026-1026",
+      "userId": "usr_f4278b55",
+      "userName": "Test Athlete",
+      "description": "Starter Membership (Monthly)",
+      "amountUsd": 44,
+      "taxUsd": 3.74,
+      "discountUsd": 0,
+      "totalUsd": 47.74,
+      "transactionCurrency": "INR",
+      "transactionAmount": 4010.16,
+      "exchangeRateToUsd": 0.011905,
+      "gateway": "RAZORPAY",
+      "status": "VERIFIED",
+      "createdAt": "2026-12-06T00:17:03.565Z"
+    },
+    {
+      "id": "pay_668858dc",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "invoiceNumber": "INV-2026-1025",
+      "userId": "usr_5198395c",
+      "userName": "Test Athlete",
+      "description": "Starter Membership (Monthly) [ord_stripe_fee645961790]",
+      "amountUsd": 44,
+      "taxUsd": 3.74,
+      "discountUsd": 0,
+      "totalUsd": 47.74,
+      "transactionCurrency": "USD",
+      "transactionAmount": 47.74,
+      "exchangeRateToUsd": 1,
+      "gateway": "STRIPE",
+      "status": "VERIFIED",
+      "createdAt": "2026-12-05T23:20:26.713Z"
+    },
+    {
+      "id": "pay_e3cb4e85",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_bengaluru",
+      "invoiceNumber": "INV-2026-1024",
+      "userId": "usr_5198395c",
+      "userName": "Test Athlete",
+      "description": "Starter Membership (Monthly)",
+      "amountUsd": 44,
+      "taxUsd": 3.74,
+      "discountUsd": 0,
+      "totalUsd": 47.74,
+      "transactionCurrency": "INR",
+      "transactionAmount": 4010.16,
+      "exchangeRateToUsd": 0.011905,
+      "gateway": "RAZORPAY",
+      "status": "VERIFIED",
+      "createdAt": "2026-12-05T23:20:26.646Z"
+    },
     {
       "id": "pay_f4a37ce5",
       "gymId": "gym_fitnex_pro_01",
@@ -992,6 +1403,86 @@
   ],
   "appointments": [
     {
+      "id": "apt_433cc37b",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "memberId": "usr_4f376250",
+      "memberName": "Test Athlete",
+      "trainerId": "usr_trainer_1",
+      "trainerName": "Marcus Cole",
+      "category": "Personal Training",
+      "date": "2026-12-28",
+      "timeSlot": "15:00",
+      "feeUsd": 25,
+      "status": "CANCELLED",
+      "notes": "Automated double-booking test",
+      "createdAt": "2026-12-06T00:23:48.976Z"
+    },
+    {
+      "id": "apt_dffce1e5",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "memberId": "usr_a2f32b2a",
+      "memberName": "Test Athlete",
+      "trainerId": "usr_trainer_1",
+      "trainerName": "Marcus Cole",
+      "category": "Personal Training",
+      "date": "2026-12-28",
+      "timeSlot": "15:00",
+      "feeUsd": 25,
+      "status": "CANCELLED",
+      "notes": "Automated double-booking test",
+      "createdAt": "2026-12-06T00:20:22.355Z"
+    },
+    {
+      "id": "apt_462f5ddf",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "memberId": "usr_50384998",
+      "memberName": "Test Athlete",
+      "trainerId": "usr_trainer_1",
+      "trainerName": "Marcus Cole",
+      "category": "Personal Training",
+      "date": "2026-12-28",
+      "timeSlot": "15:00",
+      "feeUsd": 25,
+      "status": "CANCELLED",
+      "notes": "Automated double-booking test",
+      "createdAt": "2026-12-06T00:19:37.888Z"
+    },
+    {
+      "id": "apt_c5611de2",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "memberId": "usr_f4278b55",
+      "memberName": "Test Athlete",
+      "trainerId": "usr_trainer_1",
+      "trainerName": "Marcus Cole",
+      "category": "Personal Training",
+      "date": "2026-12-28",
+      "timeSlot": "15:00",
+      "feeUsd": 25,
+      "status": "CANCELLED",
+      "notes": "Automated double-booking test",
+      "createdAt": "2026-12-06T00:17:03.574Z"
+    },
+    {
+      "id": "apt_6e1ae390",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "memberId": "usr_5198395c",
+      "memberName": "Test Athlete",
+      "trainerId": "usr_trainer_1",
+      "trainerName": "Marcus Cole",
+      "category": "Personal Training",
+      "date": "2026-12-28",
+      "timeSlot": "15:00",
+      "feeUsd": 25,
+      "status": "CANCELLED",
+      "notes": "Automated double-booking test",
+      "createdAt": "2026-12-05T23:20:26.652Z"
+    },
+    {
       "id": "apt_7a38a90f",
       "gymId": "gym_fitnex_pro_01",
       "branchId": "br_manhattan",
@@ -1154,6 +1645,99 @@
   ],
   "classes": [
     {
+      "id": "cls_b95ec650",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "title": "Metabolic Conditioning mxb3m68c",
+      "category": "HIIT",
+      "instructorId": "usr_trainer_1",
+      "instructorName": "Marcus Cole",
+      "dayOfWeek": "Thu",
+      "time": "17:30",
+      "durationMin": 45,
+      "studioRoom": "Performance Turf",
+      "capacity": 18,
+      "enrolledUserIds": [],
+      "waitlistUserIds": []
+    },
+    {
+      "id": "cls_50197d2f",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "title": "Metabolic Conditioning mxb3hquv",
+      "category": "HIIT",
+      "instructorId": "usr_trainer_1",
+      "instructorName": "Marcus Cole",
+      "dayOfWeek": "Thu",
+      "time": "17:30",
+      "durationMin": 45,
+      "studioRoom": "Performance Turf",
+      "capacity": 18,
+      "enrolledUserIds": [
+        "usr_4f376250"
+      ],
+      "waitlistUserIds": []
+    },
+    {
+      "id": "cls_da669827",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "title": "Metabolic Conditioning mxb3gsg8",
+      "category": "HIIT",
+      "instructorId": "usr_trainer_1",
+      "instructorName": "Marcus Cole",
+      "dayOfWeek": "Thu",
+      "time": "17:30",
+      "durationMin": 45,
+      "studioRoom": "Performance Turf",
+      "capacity": 18,
+      "enrolledUserIds": [
+        "usr_a2f32b2a"
+      ],
+      "waitlistUserIds": []
+    },
+    {
+      "id": "cls_a095c4dd",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "title": "Metabolic Conditioning mxb3dhfc",
+      "category": "HIIT",
+      "instructorId": "usr_trainer_1",
+      "instructorName": "Marcus Cole",
+      "dayOfWeek": "Thu",
+      "time": "17:30",
+      "durationMin": 45,
+      "studioRoom": "Performance Turf",
+      "capacity": 18,
+      "enrolledUserIds": [
+        "usr_50384998"
+      ],
+      "waitlistUserIds": []
+    },
+    {
+      "id": "cls_afccc1e5",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "title": "Metabolic Conditioning mxb1cod0",
+      "category": "HIIT",
+      "instructorId": "usr_trainer_1",
+      "instructorName": "Marcus Cole",
+      "dayOfWeek": "Thu",
+      "time": "17:30",
+      "durationMin": 45,
+      "studioRoom": "Performance Turf",
+      "capacity": 18,
+      "enrolledUserIds": [
+        "usr_f4278b55"
+      ],
+      "waitlistUserIds": []
+    },
+    {
       "id": "cls_d79ae329",
       "gymId": "gym_fitnex_pro_01",
       "branchId": "br_manhattan",
@@ -1167,7 +1751,9 @@
       "durationMin": 45,
       "studioRoom": "Performance Turf",
       "capacity": 18,
-      "enrolledUserIds": [],
+      "enrolledUserIds": [
+        "usr_5198395c"
+      ],
       "waitlistUserIds": []
     },
     {
@@ -1401,6 +1987,71 @@
     }
   ],
   "attendance": [
+    {
+      "id": "att_e483b361",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "userId": "usr_4f376250",
+      "userName": "Test Athlete",
+      "memberCode": "FNX-MEM-1122",
+      "role": "MEMBER",
+      "method": "QR_SCAN",
+      "checkInTime": "2026-12-06T00:23:49.005Z",
+      "membershipValid": true
+    },
+    {
+      "id": "att_251ee9f7",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "userId": "usr_a2f32b2a",
+      "userName": "Test Athlete",
+      "memberCode": "FNX-MEM-1121",
+      "role": "MEMBER",
+      "method": "QR_SCAN",
+      "checkInTime": "2026-12-06T00:20:22.374Z",
+      "membershipValid": true
+    },
+    {
+      "id": "att_0d32e680",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "userId": "usr_50384998",
+      "userName": "Test Athlete",
+      "memberCode": "FNX-MEM-1120",
+      "role": "MEMBER",
+      "method": "QR_SCAN",
+      "checkInTime": "2026-12-06T00:19:37.918Z",
+      "membershipValid": true
+    },
+    {
+      "id": "att_aaaa745d",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "userId": "usr_f4278b55",
+      "userName": "Test Athlete",
+      "memberCode": "FNX-MEM-1119",
+      "role": "MEMBER",
+      "method": "QR_SCAN",
+      "checkInTime": "2026-12-06T00:17:03.592Z",
+      "membershipValid": true
+    },
+    {
+      "id": "att_b599eb23",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "branchName": "Manhattan Flagship",
+      "userId": "usr_5198395c",
+      "userName": "Test Athlete",
+      "memberCode": "FNX-MEM-1118",
+      "role": "MEMBER",
+      "method": "QR_SCAN",
+      "checkInTime": "2026-12-05T23:20:26.669Z",
+      "membershipValid": true
+    },
     {
       "id": "att_52968d0a",
       "gymId": "gym_fitnex_pro_01",
@@ -1803,6 +2454,76 @@
   ],
   "leads": [
     {
+      "id": "ld_7dd36c6b",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "name": "Auto Test Prospect",
+      "email": "prospect.mxb3m68c@example.com",
+      "phone": "+1-212-555-0199",
+      "source": "Free Trial",
+      "goal": "Strength & Hypertrophy",
+      "stage": "Free Trial",
+      "assignedTo": "Maya Patel",
+      "followUpDate": "2026-12-07",
+      "createdAt": "2026-12-06T00:23:48.729Z"
+    },
+    {
+      "id": "ld_0f4af016",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "name": "Auto Test Prospect",
+      "email": "prospect.mxb3hquv@example.com",
+      "phone": "+1-212-555-0199",
+      "source": "Free Trial",
+      "goal": "Strength & Hypertrophy",
+      "stage": "Free Trial",
+      "assignedTo": "Maya Patel",
+      "followUpDate": "2026-12-07",
+      "createdAt": "2026-12-06T00:20:22.142Z"
+    },
+    {
+      "id": "ld_452d1a31",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "name": "Auto Test Prospect",
+      "email": "prospect.mxb3gsg8@example.com",
+      "phone": "+1-212-555-0199",
+      "source": "Free Trial",
+      "goal": "Strength & Hypertrophy",
+      "stage": "Free Trial",
+      "assignedTo": "Maya Patel",
+      "followUpDate": "2026-12-07",
+      "createdAt": "2026-12-06T00:19:37.631Z"
+    },
+    {
+      "id": "ld_74abde92",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "name": "Auto Test Prospect",
+      "email": "prospect.mxb3dhfc@example.com",
+      "phone": "+1-212-555-0199",
+      "source": "Free Trial",
+      "goal": "Strength & Hypertrophy",
+      "stage": "Free Trial",
+      "assignedTo": "Maya Patel",
+      "followUpDate": "2026-12-07",
+      "createdAt": "2026-12-06T00:17:03.299Z"
+    },
+    {
+      "id": "ld_f87bc78b",
+      "gymId": "gym_fitnex_pro_01",
+      "branchId": "br_manhattan",
+      "name": "Auto Test Prospect",
+      "email": "prospect.mxb1cod0@example.com",
+      "phone": "+1-212-555-0199",
+      "source": "Free Trial",
+      "goal": "Strength & Hypertrophy",
+      "stage": "Free Trial",
+      "assignedTo": "Maya Patel",
+      "followUpDate": "2026-12-06",
+      "createdAt": "2026-12-05T23:20:26.439Z"
+    },
+    {
       "id": "ld_3981a3b1",
       "gymId": "gym_fitnex_pro_01",
       "branchId": "br_manhattan",
@@ -2139,6 +2860,276 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "aud_415068f3",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "GATEWAY_PAYMENT_VERIFIED",
+      "target": "INV-2026-1033 (STRIPE)",
+      "timestamp": "2026-12-06T00:23:49.072Z"
+    },
+    {
+      "id": "aud_10221cb9",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Claire Vance",
+      "actorRole": "GYM_OWNER",
+      "action": "NOTIFICATION_DISPATCHED",
+      "target": "[WHATSAPP] Weekend Recovery Lounge Open",
+      "timestamp": "2026-12-06T00:23:49.048Z"
+    },
+    {
+      "id": "aud_b31fbf5c",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Claire Vance",
+      "actorRole": "GYM_OWNER",
+      "action": "CLASS_CREATED",
+      "target": "Metabolic Conditioning mxb3m68c (Thu 17:30)",
+      "timestamp": "2026-12-06T00:23:49.038Z"
+    },
+    {
+      "id": "aud_abb0c482",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "APPOINTMENT_BOOKED",
+      "target": "Marcus Cole @ 2026-12-28 15:00",
+      "timestamp": "2026-12-06T00:23:48.977Z"
+    },
+    {
+      "id": "aud_5b0d8ac9",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "PAYMENT_VERIFIED_AND_ACTIVATED",
+      "target": "INV-2026-1032 ($47.74 USD)",
+      "timestamp": "2026-12-06T00:23:48.969Z"
+    },
+    {
+      "id": "aud_72f697aa",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "MEMBER_REGISTERED",
+      "target": "FNX-MEM-1122",
+      "timestamp": "2026-12-06T00:23:48.825Z"
+    },
+    {
+      "id": "aud_d632573c",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "GATEWAY_PAYMENT_VERIFIED",
+      "target": "INV-2026-1031 (STRIPE)",
+      "timestamp": "2026-12-06T00:20:22.417Z"
+    },
+    {
+      "id": "aud_3ed8c299",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Claire Vance",
+      "actorRole": "GYM_OWNER",
+      "action": "NOTIFICATION_DISPATCHED",
+      "target": "[WHATSAPP] Weekend Recovery Lounge Open",
+      "timestamp": "2026-12-06T00:20:22.404Z"
+    },
+    {
+      "id": "aud_41a6a325",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Claire Vance",
+      "actorRole": "GYM_OWNER",
+      "action": "CLASS_CREATED",
+      "target": "Metabolic Conditioning mxb3hquv (Thu 17:30)",
+      "timestamp": "2026-12-06T00:20:22.399Z"
+    },
+    {
+      "id": "aud_29b1f85a",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "APPOINTMENT_BOOKED",
+      "target": "Marcus Cole @ 2026-12-28 15:00",
+      "timestamp": "2026-12-06T00:20:22.356Z"
+    },
+    {
+      "id": "aud_9bbc64bc",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "PAYMENT_VERIFIED_AND_ACTIVATED",
+      "target": "INV-2026-1030 ($47.74 USD)",
+      "timestamp": "2026-12-06T00:20:22.350Z"
+    },
+    {
+      "id": "aud_eb2f1b03",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "MEMBER_REGISTERED",
+      "target": "FNX-MEM-1121",
+      "timestamp": "2026-12-06T00:20:22.212Z"
+    },
+    {
+      "id": "aud_3b531d56",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "GATEWAY_PAYMENT_VERIFIED",
+      "target": "INV-2026-1029 (STRIPE)",
+      "timestamp": "2026-12-06T00:19:37.990Z"
+    },
+    {
+      "id": "aud_1413edc6",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Claire Vance",
+      "actorRole": "GYM_OWNER",
+      "action": "NOTIFICATION_DISPATCHED",
+      "target": "[WHATSAPP] Weekend Recovery Lounge Open",
+      "timestamp": "2026-12-06T00:19:37.956Z"
+    },
+    {
+      "id": "aud_421303c5",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Claire Vance",
+      "actorRole": "GYM_OWNER",
+      "action": "CLASS_CREATED",
+      "target": "Metabolic Conditioning mxb3gsg8 (Thu 17:30)",
+      "timestamp": "2026-12-06T00:19:37.947Z"
+    },
+    {
+      "id": "aud_692a9027",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "APPOINTMENT_BOOKED",
+      "target": "Marcus Cole @ 2026-12-28 15:00",
+      "timestamp": "2026-12-06T00:19:37.888Z"
+    },
+    {
+      "id": "aud_14cd25d3",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "PAYMENT_VERIFIED_AND_ACTIVATED",
+      "target": "INV-2026-1028 ($47.74 USD)",
+      "timestamp": "2026-12-06T00:19:37.880Z"
+    },
+    {
+      "id": "aud_a0e638fc",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "MEMBER_REGISTERED",
+      "target": "FNX-MEM-1120",
+      "timestamp": "2026-12-06T00:19:37.718Z"
+    },
+    {
+      "id": "aud_9660f0dd",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "GATEWAY_PAYMENT_VERIFIED",
+      "target": "INV-2026-1027 (STRIPE)",
+      "timestamp": "2026-12-06T00:17:03.644Z"
+    },
+    {
+      "id": "aud_2dde2e71",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Claire Vance",
+      "actorRole": "GYM_OWNER",
+      "action": "NOTIFICATION_DISPATCHED",
+      "target": "[WHATSAPP] Weekend Recovery Lounge Open",
+      "timestamp": "2026-12-06T00:17:03.627Z"
+    },
+    {
+      "id": "aud_0a824bcb",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Claire Vance",
+      "actorRole": "GYM_OWNER",
+      "action": "CLASS_CREATED",
+      "target": "Metabolic Conditioning mxb3dhfc (Thu 17:30)",
+      "timestamp": "2026-12-06T00:17:03.620Z"
+    },
+    {
+      "id": "aud_685080a8",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "APPOINTMENT_BOOKED",
+      "target": "Marcus Cole @ 2026-12-28 15:00",
+      "timestamp": "2026-12-06T00:17:03.574Z"
+    },
+    {
+      "id": "aud_42647cef",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "PAYMENT_VERIFIED_AND_ACTIVATED",
+      "target": "INV-2026-1026 ($47.74 USD)",
+      "timestamp": "2026-12-06T00:17:03.566Z"
+    },
+    {
+      "id": "aud_0b928dc7",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "MEMBER_REGISTERED",
+      "target": "FNX-MEM-1119",
+      "timestamp": "2026-12-06T00:17:03.404Z"
+    },
+    {
+      "id": "aud_1342d5e7",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "GATEWAY_PAYMENT_VERIFIED",
+      "target": "INV-2026-1025 (STRIPE)",
+      "timestamp": "2026-12-05T23:20:26.720Z"
+    },
+    {
+      "id": "aud_3c1bcad7",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Claire Vance",
+      "actorRole": "GYM_OWNER",
+      "action": "NOTIFICATION_DISPATCHED",
+      "target": "[WHATSAPP] Weekend Recovery Lounge Open",
+      "timestamp": "2026-12-05T23:20:26.704Z"
+    },
+    {
+      "id": "aud_6650a013",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Claire Vance",
+      "actorRole": "GYM_OWNER",
+      "action": "CLASS_CREATED",
+      "target": "Metabolic Conditioning mxb1cod0 (Thu 17:30)",
+      "timestamp": "2026-12-05T23:20:26.699Z"
+    },
+    {
+      "id": "aud_f315ec56",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "APPOINTMENT_BOOKED",
+      "target": "Marcus Cole @ 2026-12-28 15:00",
+      "timestamp": "2026-12-05T23:20:26.652Z"
+    },
+    {
+      "id": "aud_2c57c568",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "PAYMENT_VERIFIED_AND_ACTIVATED",
+      "target": "INV-2026-1024 ($47.74 USD)",
+      "timestamp": "2026-12-05T23:20:26.646Z"
+    },
+    {
+      "id": "aud_c8966b00",
+      "gymId": "gym_fitnex_pro_01",
+      "actorName": "Test Athlete",
+      "actorRole": "MEMBER",
+      "action": "MEMBER_REGISTERED",
+      "target": "FNX-MEM-1118",
+      "timestamp": "2026-12-05T23:20:26.507Z"
+    },
     {
       "id": "aud_09dc1e4b",
       "gymId": "gym_fitnex_pro_01",
@@ -2509,6 +3500,31 @@
           "userId": "usr_eff6bf04",
           "userName": "Test Athlete",
           "score": 2
+        },
+        {
+          "userId": "usr_5198395c",
+          "userName": "Test Athlete",
+          "score": 2
+        },
+        {
+          "userId": "usr_f4278b55",
+          "userName": "Test Athlete",
+          "score": 2
+        },
+        {
+          "userId": "usr_50384998",
+          "userName": "Test Athlete",
+          "score": 2
+        },
+        {
+          "userId": "usr_a2f32b2a",
+          "userName": "Test Athlete",
+          "score": 2
+        },
+        {
+          "userId": "usr_4f376250",
+          "userName": "Test Athlete",
+          "score": 2
         }
       ]
     },
@@ -2567,6 +3583,61 @@
     }
   ],
   "guestPasses": [
+    {
+      "id": "gp_79fd1c83",
+      "gymId": "gym_fitnex_pro_01",
+      "issuedByUserId": "usr_4f376250",
+      "issuedByName": "Test Athlete",
+      "guestName": "Jordan Guest",
+      "guestEmail": "guest.mxb3m68c@example.com",
+      "passCode": "FNX-GUEST-9439",
+      "validUntil": "2026-12-20",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "gp_5e3062af",
+      "gymId": "gym_fitnex_pro_01",
+      "issuedByUserId": "usr_a2f32b2a",
+      "issuedByName": "Test Athlete",
+      "guestName": "Jordan Guest",
+      "guestEmail": "guest.mxb3hquv@example.com",
+      "passCode": "FNX-GUEST-7578",
+      "validUntil": "2026-12-20",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "gp_1b6c70f1",
+      "gymId": "gym_fitnex_pro_01",
+      "issuedByUserId": "usr_50384998",
+      "issuedByName": "Test Athlete",
+      "guestName": "Jordan Guest",
+      "guestEmail": "guest.mxb3gsg8@example.com",
+      "passCode": "FNX-GUEST-6696",
+      "validUntil": "2026-12-20",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "gp_b236342f",
+      "gymId": "gym_fitnex_pro_01",
+      "issuedByUserId": "usr_f4278b55",
+      "issuedByName": "Test Athlete",
+      "guestName": "Jordan Guest",
+      "guestEmail": "guest.mxb3dhfc@example.com",
+      "passCode": "FNX-GUEST-3224",
+      "validUntil": "2026-12-20",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "gp_057492b3",
+      "gymId": "gym_fitnex_pro_01",
+      "issuedByUserId": "usr_5198395c",
+      "issuedByName": "Test Athlete",
+      "guestName": "Jordan Guest",
+      "guestEmail": "guest.mxb1cod0@example.com",
+      "passCode": "FNX-GUEST-9160",
+      "validUntil": "2026-12-19",
+      "status": "ACTIVE"
+    },
     {
       "id": "gp_53e75184",
       "gymId": "gym_fitnex_pro_01",
@@ -2646,6 +3717,56 @@
     }
   ],
   "notifications": [
+    {
+      "id": "nt_d565aee6",
+      "gymId": "gym_fitnex_pro_01",
+      "channel": "WHATSAPP",
+      "category": "PROMO",
+      "recipientRole": "ALL",
+      "title": "Weekend Recovery Lounge Open",
+      "message": "Complimentary cold plunge and infrared sauna access for Annual Pro members this weekend.",
+      "createdAt": "2026-12-06T00:23:49.048Z"
+    },
+    {
+      "id": "nt_03cce132",
+      "gymId": "gym_fitnex_pro_01",
+      "channel": "WHATSAPP",
+      "category": "PROMO",
+      "recipientRole": "ALL",
+      "title": "Weekend Recovery Lounge Open",
+      "message": "Complimentary cold plunge and infrared sauna access for Annual Pro members this weekend.",
+      "createdAt": "2026-12-06T00:20:22.404Z"
+    },
+    {
+      "id": "nt_8a206b66",
+      "gymId": "gym_fitnex_pro_01",
+      "channel": "WHATSAPP",
+      "category": "PROMO",
+      "recipientRole": "ALL",
+      "title": "Weekend Recovery Lounge Open",
+      "message": "Complimentary cold plunge and infrared sauna access for Annual Pro members this weekend.",
+      "createdAt": "2026-12-06T00:19:37.955Z"
+    },
+    {
+      "id": "nt_33b2adcd",
+      "gymId": "gym_fitnex_pro_01",
+      "channel": "WHATSAPP",
+      "category": "PROMO",
+      "recipientRole": "ALL",
+      "title": "Weekend Recovery Lounge Open",
+      "message": "Complimentary cold plunge and infrared sauna access for Annual Pro members this weekend.",
+      "createdAt": "2026-12-06T00:17:03.627Z"
+    },
+    {
+      "id": "nt_25ee9eeb",
+      "gymId": "gym_fitnex_pro_01",
+      "channel": "WHATSAPP",
+      "category": "PROMO",
+      "recipientRole": "ALL",
+      "title": "Weekend Recovery Lounge Open",
+      "message": "Complimentary cold plunge and infrared sauna access for Annual Pro members this weekend.",
+      "createdAt": "2026-12-05T23:20:26.704Z"
+    },
     {
       "id": "nt_26eea114",
       "gymId": "gym_fitnex_pro_01",

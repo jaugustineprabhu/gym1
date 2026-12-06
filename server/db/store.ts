@@ -61,6 +61,7 @@ export interface FitnexDatabase {
   lockers: LockerUnit[];
   guestPasses: GuestPass[];
   notifications: NotificationItem[];
+  seedPasswordVersion?: number;
 }
 
 const IS_SERVERLESS = Boolean(
@@ -72,11 +73,17 @@ const DATA_DIR = IS_SERVERLESS
 const DATA_FILE = path.join(DATA_DIR, 'fitnex-db.json');
 
 const GYM_ID = 'gym_fitnex_pro_01';
+const SEED_PASSWORD_VERSION = 2;
+
+function getDefaultPortalPassword(): string {
+  return (process.env.DEFAULT_PORTAL_PASSWORD || '12345678').trim();
+}
 
 function createInitialSeed(): FitnexDatabase {
-  const defaultDemoHash = hashPassword(crypto.randomBytes(16).toString('hex'));
+  const defaultDemoHash = hashPassword(getDefaultPortalPassword());
 
   return {
+    seedPasswordVersion: SEED_PASSWORD_VERSION,
     brand: {
       id: GYM_ID,
       businessName: 'FITNEX PRO',
@@ -1475,9 +1482,19 @@ const bookingLocks = new Set<string>();
 
 function mergeWithSeed(parsed: Partial<FitnexDatabase>): FitnexDatabase {
   const seed = createInitialSeed();
+  const seededIds = new Set(seed.users.map((u) => u.id));
+  const needsPasswordSync = (parsed.seedPasswordVersion ?? 0) < SEED_PASSWORD_VERSION;
+  const freshSeedHash = needsPasswordSync ? hashPassword(getDefaultPortalPassword()) : '';
+
+  const mergedUsers = (parsed.users ?? seed.users).map((u) =>
+    needsPasswordSync && seededIds.has(u.id) ? { ...u, passwordHash: freshSeedHash } : u
+  );
+
   return {
     ...seed,
     ...parsed,
+    seedPasswordVersion: SEED_PASSWORD_VERSION,
+    users: mergedUsers,
     challenges: parsed.challenges ?? seed.challenges,
     lockers: parsed.lockers ?? seed.lockers,
     guestPasses: parsed.guestPasses ?? seed.guestPasses,
@@ -1493,7 +1510,11 @@ export async function hydrateDbFromMongo(): Promise<void> {
   try {
     const doc = await TenantStateModel.findOne({ gymId: GYM_ID }).lean<{ payload?: Partial<FitnexDatabase> } | null>();
     if (doc?.payload) {
+      const needsSync = (doc.payload.seedPasswordVersion ?? 0) < SEED_PASSWORD_VERSION;
       cachedDb = mergeWithSeed(doc.payload);
+      if (needsSync) {
+        persistDb();
+      }
     } else {
       const initial = getDb();
       await TenantStateModel.findOneAndUpdate(
@@ -1503,8 +1524,8 @@ export async function hydrateDbFromMongo(): Promise<void> {
       );
     }
     mongoHydrated = true;
-  } catch (err) {
-    console.warn('MongoDB state hydration skipped:', (err as Error).message);
+  } catch {
+    // Non-fatal: continue operating on local/tmp persistent store until Atlas is reachable
   }
 }
 
@@ -1520,11 +1541,15 @@ export function getDb(): FitnexDatabase {
     if (fs.existsSync(DATA_FILE)) {
       const raw = fs.readFileSync(DATA_FILE, 'utf8');
       const parsed = JSON.parse(raw) as Partial<FitnexDatabase>;
+      const needsSync = (parsed.seedPasswordVersion ?? 0) < SEED_PASSWORD_VERSION;
       cachedDb = mergeWithSeed(parsed);
+      if (needsSync) {
+        persistDb();
+      }
       return cachedDb;
     }
   } catch (err) {
-    console.warn('Rebuilding local document store due to read error:', (err as Error).message);
+    console.info('FITNEX PRO: Rebuilding local document store:', (err as Error).message);
   }
   cachedDb = createInitialSeed();
   persistDb();
@@ -1540,8 +1565,8 @@ export function persistDb(): void {
     const tmpFile = `${DATA_FILE}.tmp`;
     fs.writeFileSync(tmpFile, JSON.stringify(cachedDb, null, 2), 'utf8');
     fs.renameSync(tmpFile, DATA_FILE);
-  } catch (err) {
-    console.warn('Local disk persistence skipped (read-only filesystem):', (err as Error).message);
+  } catch {
+    // Expected on read-only serverless filesystems when /tmp is unavailable
   }
 
   if (process.env.MONGODB_URI) {
@@ -1555,8 +1580,8 @@ export function persistDb(): void {
           { upsert: true }
         );
       })
-      .catch((err) => {
-        console.warn('MongoDB background sync warning:', (err as Error).message);
+      .catch(() => {
+        // Non-fatal: local persistent store remains authoritative until Atlas is reachable
       });
   }
 }

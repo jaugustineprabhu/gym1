@@ -110,19 +110,46 @@ async function main() {
     assert.ok(notFoundJson.error);
   });
 
-  await runTest('GET /api/health returns exact JSON status contract and verified DB state', async () => {
+  await runTest('GET /api/health returns exact JSON status contract, masked MONGODB_URI, and origin diagnostics', async () => {
     const { status, data } = await jsonFetch<{
       success: boolean;
       status: string;
       message: string;
       database: string;
       currency: string;
-    }>('/api/health');
+      diagnostics: {
+        runtime: string;
+        mongodb: {
+          configured: boolean;
+          validFormat: boolean;
+          maskedUri: string | null;
+          errorCategory: string;
+        };
+        origin: {
+          originAllowed: boolean;
+          allowedOrigins: string[];
+        };
+        environment: Record<string, boolean>;
+        netlifyChecklist: { check: string; status: string; detail: string }[];
+      };
+    }>('/api/health', {
+      headers: { Origin: 'https://gym1980.netlify.app' },
+    });
     assert.equal(status, 200);
     assert.equal(data.success, true);
     assert.equal(data.message, 'FITNEX PRO API is running');
     assert.equal(data.currency, 'USD');
     assert.ok(['connected', 'disconnected', 'unconfigured'].includes(data.database));
+    assert.ok(data.diagnostics, 'Expected diagnostics payload on /api/health');
+    assert.equal(data.diagnostics.origin.originAllowed, true);
+    assert.ok(data.diagnostics.origin.allowedOrigins.includes('https://gym1980.netlify.app'));
+    assert.ok(Array.isArray(data.diagnostics.netlifyChecklist) && data.diagnostics.netlifyChecklist.length >= 4);
+    if (data.diagnostics.mongodb.configured && data.diagnostics.mongodb.maskedUri) {
+      assert.ok(
+        !data.diagnostics.mongodb.maskedUri.includes('@') || data.diagnostics.mongodb.maskedUri.includes('***:***@'),
+        'MONGODB_URI credentials must be strictly masked'
+      );
+    }
   });
 
   await runTest('GET /api/public/bootstrap returns brand, branches, USD plans, trainers, and classes', async () => {
