@@ -30,6 +30,26 @@
   }
 }
 
+.fitnex-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #C6FF45 #202428;
+}
+
+.fitnex-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.fitnex-scroll::-webkit-scrollbar-track {
+  background: #202428;
+  border-radius: 9999px;
+}
+
+.fitnex-scroll::-webkit-scrollbar-thumb {
+  background: #C6FF45;
+  border-radius: 9999px;
+}
+
 @media print {
   .no-print {
     display: none !important;

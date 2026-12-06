@@ -127,7 +127,13 @@ export function AdminDashboard({
 
   // AI Analyst state
   const [aiQuestion, setAiQuestion] = useState('');
-  const [aiAnswer, setAiAnswer] = useState<string | null>(null);
+  const [aiAnalysis, setAiAnalysis] = useState<{
+    summary: string;
+    keyMetrics: { label: string; value: string }[];
+    table: { title: string; columns: string[]; rows: string[][] };
+    recommendations: { priority: string; title: string; action: string; expectedImpact: string }[];
+  } | null>(null);
+  const [aiError, setAiError] = useState<string | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
 
   // Studio Class Creator state
@@ -316,15 +322,33 @@ export function AdminDashboard({
     if (!q) return;
     setAiQuestion(q);
     setAiLoading(true);
-    setAiAnswer(null);
+    setAiAnalysis(null);
+    setAiError(null);
     try {
-      const res = await apiRequest<{ answer: string }>('/api/ai/business-analyst', {
+      const res = await apiRequest<{
+        answer: string;
+        analysis?: {
+          summary: string;
+          keyMetrics: { label: string; value: string }[];
+          table: { title: string; columns: string[]; rows: string[][] };
+          recommendations: { priority: string; title: string; action: string; expectedImpact: string }[];
+        };
+      }>('/api/ai/business-analyst', {
         method: 'POST',
         body: JSON.stringify({ question: q, branchId }),
       });
-      setAiAnswer(res.answer);
+      if (res.analysis) {
+        setAiAnalysis(res.analysis);
+      } else {
+        setAiAnalysis({
+          summary: res.answer,
+          keyMetrics: [],
+          table: { title: 'Analysis Output', columns: ['Detail'], rows: [[res.answer]] },
+          recommendations: [],
+        });
+      }
     } catch (err) {
-      setAiAnswer(`Error: ${(err as Error).message}`);
+      setAiError((err as Error).message);
     } finally {
       setAiLoading(false);
     }
@@ -1164,9 +1188,129 @@ export function AdminDashboard({
                 </button>
               </form>
 
-              {aiAnswer && (
-                <div className="mt-6 p-5 rounded-xl bg-[#111315] text-[#F5F5F0] text-sm leading-relaxed whitespace-pre-wrap">
-                  {aiAnswer}
+              {aiError && (
+                <div className="mt-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
+                  {aiError}
+                </div>
+              )}
+
+              {aiAnalysis && (
+                <div className="mt-6 rounded-xl bg-[#111315] text-[#F5F5F0] border border-white/10 p-5 space-y-5">
+                  <div>
+                    <p className="text-[11px] font-mono uppercase tracking-wider text-[#C6FF45]">
+                      Executive Summary
+                    </p>
+                    <p className="mt-1.5 text-sm text-neutral-200 leading-relaxed">{aiAnalysis.summary}</p>
+                  </div>
+
+                  {aiAnalysis.keyMetrics.length > 0 && (
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                      {aiAnalysis.keyMetrics.map((metric) => (
+                        <div
+                          key={metric.label}
+                          className="p-3 rounded-lg bg-[#202428] border border-white/10 min-w-0"
+                        >
+                          <p className="text-[11px] text-neutral-400 truncate">{metric.label}</p>
+                          <p className="mt-1 text-base font-mono font-bold text-[#C6FF45] tabular-nums truncate">
+                            {metric.value}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {aiAnalysis.table.columns.length > 0 && (
+                    <div className="rounded-lg border border-white/10 overflow-hidden bg-[#181B1F]">
+                      <div className="px-4 py-2.5 bg-[#202428] border-b border-white/10 flex items-center justify-between gap-2">
+                        <h4 className="text-xs font-semibold uppercase tracking-wider text-[#C6FF45]">
+                          {aiAnalysis.table.title}
+                        </h4>
+                        <span className="text-[11px] font-mono text-neutral-400">
+                          {aiAnalysis.table.rows.length} rows · scroll ↔ ↕
+                        </span>
+                      </div>
+                      <div className="fitnex-scroll overflow-x-auto overflow-y-auto max-h-72">
+                        <table className="w-full min-w-[620px] text-left text-xs border-collapse">
+                          <thead className="sticky top-0 z-10 bg-[#202428] text-neutral-300 border-b border-white/10">
+                            <tr>
+                              {aiAnalysis.table.columns.map((col) => (
+                                <th key={col} className="py-2.5 px-4 font-semibold whitespace-nowrap">
+                                  {col}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-white/10">
+                            {aiAnalysis.table.rows.map((row, rIdx) => (
+                              <tr key={rIdx} className="hover:bg-white/5 transition-colors">
+                                {row.map((cell, cIdx) => (
+                                  <td
+                                    key={cIdx}
+                                    className={`py-2.5 px-4 whitespace-nowrap ${
+                                      cIdx === 0 ? 'font-semibold text-white' : 'text-neutral-300'
+                                    }`}
+                                  >
+                                    {cell}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
+
+                  {aiAnalysis.recommendations.length > 0 && (
+                    <div className="rounded-lg border border-white/10 overflow-hidden bg-[#181B1F]">
+                      <div className="px-4 py-2.5 bg-[#202428] border-b border-white/10 flex items-center justify-between gap-2">
+                        <h4 className="text-xs font-semibold uppercase tracking-wider text-[#C6FF45]">
+                          Operational Recommendations
+                        </h4>
+                        <span className="text-[11px] font-mono text-neutral-400">
+                          {aiAnalysis.recommendations.length} actions · scroll ↔ ↕
+                        </span>
+                      </div>
+                      <div className="fitnex-scroll overflow-x-auto overflow-y-auto max-h-64">
+                        <table className="w-full min-w-[680px] text-left text-xs border-collapse">
+                          <thead className="sticky top-0 z-10 bg-[#202428] text-neutral-300 border-b border-white/10">
+                            <tr>
+                              <th className="py-2.5 px-4 font-semibold whitespace-nowrap">Priority</th>
+                              <th className="py-2.5 px-4 font-semibold whitespace-nowrap">Initiative</th>
+                              <th className="py-2.5 px-4 font-semibold">Recommended Action</th>
+                              <th className="py-2.5 px-4 font-semibold">Expected Impact</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-white/10">
+                            {aiAnalysis.recommendations.map((rec, idx) => (
+                              <tr key={idx} className="hover:bg-white/5 transition-colors align-top">
+                                <td className="py-2.5 px-4 whitespace-nowrap">
+                                  <span
+                                    className={`inline-block px-2 py-0.5 rounded font-mono text-[10px] font-bold uppercase ${
+                                      rec.priority.toUpperCase() === 'HIGH'
+                                        ? 'bg-[#C6FF45] text-[#111315]'
+                                        : 'bg-white/10 text-neutral-200'
+                                    }`}
+                                  >
+                                    {rec.priority}
+                                  </span>
+                                </td>
+                                <td className="py-2.5 px-4 font-semibold text-white whitespace-nowrap">
+                                  {rec.title}
+                                </td>
+                                <td className="py-2.5 px-4 text-neutral-300 leading-relaxed min-w-[240px]">
+                                  {rec.action}
+                                </td>
+                                <td className="py-2.5 px-4 text-neutral-300 leading-relaxed min-w-[200px]">
+                                  {rec.expectedImpact}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

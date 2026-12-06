@@ -111,12 +111,21 @@ export async function apiRequest<T>(
   }
 
   const url = resolveApiUrl(path);
-  const res = await fetchWithFallback(url, path, {
+  let res = await fetchWithFallback(url, path, {
     ...options,
     headers,
   });
 
-  const contentType = res.headers.get('content-type') || '';
+  let contentType = res.headers.get('content-type') || '';
+  if (contentType.includes('text/html')) {
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    res = await fetchWithFallback(joinBaseAndPath('/api', path), path, {
+      ...options,
+      headers,
+    });
+    contentType = res.headers.get('content-type') || '';
+  }
+
   if (!res.ok) {
     let errorMessage = `Request failed (${res.status})`;
     if (contentType.includes('application/json')) {

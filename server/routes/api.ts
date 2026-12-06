@@ -1579,13 +1579,13 @@ router.post('/ai/business-analyst', requireAuth, requireRoles(...ADMIN_ROLES), r
         ? 'All Branches Consolidated'
         : db.branches.find((b) => b.id === parsed.data.branchId)?.name || parsed.data.branchId;
 
-    const answer = await generateBusinessAnalysis({
+    const analysis = await generateBusinessAnalysis({
       question: parsed.data.question,
       brand: db.brand,
       analytics,
       branchScope: branchLabel,
     });
-    res.json({ answer });
+    res.json({ answer: analysis.summary, analysis });
   } catch (err) {
     console.error('AI Analyst error:', err);
     res.status(502).json({
