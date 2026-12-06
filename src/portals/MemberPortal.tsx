@@ -9,6 +9,7 @@ import {
   Dumbbell,
   KeyRound,
   Play,
+  Printer,
   QrCode,
   RotateCcw,
   Send,
@@ -27,6 +28,7 @@ import {
 } from 'recharts';
 import { WorkspaceShell } from '../admin/WorkspaceShell';
 import { apiRequest, formatUsd } from '../lib/api';
+import { downloadMemberSummaryPdf } from '../lib/pdfExport';
 import type {
   Appointment,
   AttendanceRecord,
@@ -843,10 +845,31 @@ export function MemberPortal({
           {activeTab === 'progress' && (
             <div className="space-y-6">
               <div className="bg-white border border-neutral-200 rounded-xl p-6">
-                <h3 className="text-xl font-display font-bold uppercase tracking-tight">
-                  Body Weight &amp; Body Fat % Progression
-                </h3>
-                <p className="text-xs text-neutral-500 mb-4">Historical trainer-verified assessments</p>
+                <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+                  <div>
+                    <h3 className="text-xl font-display font-bold uppercase tracking-tight">
+                      Body Weight &amp; Body Fat % Progression
+                    </h3>
+                    <p className="text-xs text-neutral-500">Historical trainer-verified assessments</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      downloadMemberSummaryPdf({
+                        brandName,
+                        member: user,
+                        membership:
+                          data.memberships.find((m) => m.status === 'ACTIVE') || data.memberships[0] || null,
+                        assessments: data.assessments,
+                      });
+                      notify('Member progress report PDF downloaded.');
+                    }}
+                    className="px-3 py-1.5 text-xs font-medium border border-neutral-300 rounded-lg hover:bg-neutral-100 inline-flex items-center gap-1.5"
+                  >
+                    <Printer className="w-3.5 h-3.5" />
+                    <span>Download PDF</span>
+                  </button>
+                </div>
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={data.assessments}>

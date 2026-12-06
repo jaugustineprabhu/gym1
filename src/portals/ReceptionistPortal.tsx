@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { CreditCard, Printer, QrCode, UserPlus, Users } from 'lucide-react';
 import { WorkspaceShell } from '../admin/WorkspaceShell';
 import { apiRequest, formatUsd } from '../lib/api';
+import { downloadReceptionLedgerPdf } from '../lib/pdfExport';
 import type {
   Appointment,
   AttendanceRecord,
@@ -383,11 +384,19 @@ export function ReceptionistPortal({
                 </div>
                 <button
                   type="button"
-                  onClick={() => window.print()}
+                  onClick={() => {
+                    downloadReceptionLedgerPdf({
+                      brandName,
+                      staffName: user.name,
+                      todayTotalUsd: todayCashTotal,
+                      payments: data.payments,
+                    });
+                    notify('Front-desk USD ledger PDF downloaded.');
+                  }}
                   className="px-3.5 py-1.5 text-xs font-medium border border-neutral-300 rounded-lg hover:bg-neutral-100 inline-flex items-center gap-1.5"
                 >
                   <Printer className="w-3.5 h-3.5" />
-                  <span>Print Sheet</span>
+                  <span>Download PDF</span>
                 </button>
               </div>
               <div className="overflow-x-auto">

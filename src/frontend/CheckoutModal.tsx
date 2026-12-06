@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, CheckCircle2, CreditCard, Printer } from 'lucide-react';
 import { apiRequest, formatUsd } from '../lib/api';
+import { downloadInvoiceReceiptPdf } from '../lib/pdfExport';
 import type { Branch, Membership, MembershipPlan, PaymentGateway, PaymentRecord, UserProfile } from '../shared/types';
 
 interface CheckoutModalProps {
@@ -152,11 +153,17 @@ export function CheckoutModal({
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                onClick={() => window.print()}
+                onClick={() =>
+                  downloadInvoiceReceiptPdf({
+                    payment: receipt.payment,
+                    membership: receipt.membership,
+                    inrPerUsd: INR_PER_USD,
+                  })
+                }
                 className="flex-1 py-2.5 px-4 text-sm font-medium border border-neutral-300 rounded-lg hover:bg-neutral-50 flex items-center justify-center gap-2"
               >
                 <Printer className="w-4 h-4" />
-                <span>Print Invoice PDF</span>
+                <span>Download Invoice PDF</span>
               </button>
               <button
                 type="button"

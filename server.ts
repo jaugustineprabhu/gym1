@@ -15,6 +15,12 @@ async function startServer() {
   getDb();
   void connectMongoIfConfigured();
 
+  // Serve static assets from public/ (including downloadable PDF documentation)
+  const publicPath = path.resolve(process.cwd(), 'public');
+  if (fs.existsSync(publicPath)) {
+    app.use(express.static(publicPath));
+  }
+
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
       server: { middlewareMode: true },

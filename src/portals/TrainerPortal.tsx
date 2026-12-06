@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Activity, Calendar, DollarSign, Dumbbell } from 'lucide-react';
+import { Activity, Calendar, DollarSign, Dumbbell, Printer } from 'lucide-react';
 import { WorkspaceShell } from '../admin/WorkspaceShell';
 import { apiRequest, formatUsd } from '../lib/api';
+import { downloadTrainerPayrollPdf } from '../lib/pdfExport';
 import type {
   Appointment,
   BodyAssessment,
@@ -423,10 +424,25 @@ export function TrainerPortal({
 
           {activeTab === 'earnings' && (
             <div className="bg-white border border-neutral-200 rounded-xl overflow-hidden">
-              <div className="px-5 py-4 border-b border-neutral-200">
+              <div className="px-5 py-4 border-b border-neutral-200 flex flex-wrap items-center justify-between gap-3">
                 <h3 className="text-lg font-display font-bold uppercase tracking-tight">
                   Salary &amp; Commission Statements (USD)
                 </h3>
+                <button
+                  type="button"
+                  onClick={() => {
+                    downloadTrainerPayrollPdf({
+                      brandName,
+                      trainer: user,
+                      payroll: data.payroll,
+                    });
+                    notify('Trainer payroll statement PDF downloaded.');
+                  }}
+                  className="px-3 py-1.5 text-xs font-medium border border-neutral-300 rounded-lg hover:bg-neutral-100 inline-flex items-center gap-1.5"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  <span>Download PDF</span>
+                </button>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[540px] text-left text-sm">

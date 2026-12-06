@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { apiRequest } from '../lib/api';
+import { downloadStaticPdf } from '../lib/pdfExport';
 import {
   BLOG_ARTICLES,
   PUBLIC_NAV_ITEMS,
@@ -420,6 +421,15 @@ export function PublicWebsite({
               <li>
                 <button type="button" onClick={() => setLegalModal('api')} className="hover:text-white">
                   Flutter / REST OpenAPI Spec
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => void downloadStaticPdf('/FITNEX_PRO_Documentation.pdf', 'FITNEX_PRO_Documentation.pdf')}
+                  className="text-[#C6FF45] hover:underline font-medium"
+                >
+                  System Documentation (PDF)
                 </button>
               </li>
             </ul>

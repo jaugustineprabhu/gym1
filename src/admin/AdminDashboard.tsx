@@ -25,6 +25,7 @@ import {
 } from 'recharts';
 import { WorkspaceShell } from './WorkspaceShell';
 import { apiRequest, formatUsd, getAuthToken, resolveApiUrl } from '../lib/api';
+import { downloadAdminReportPdf } from '../lib/pdfExport';
 import type {
   AuditLogEntry,
   Branch,
@@ -209,6 +210,28 @@ export function AdminDashboard({
     }
   }
 
+  function handleExportPdf() {
+    if (!data) {
+      notify('Dashboard data is still loading.');
+      return;
+    }
+    try {
+      const selectedBranch =
+        branchId === 'ALL'
+          ? 'All Branches'
+          : data.branches.find((b) => b.id === branchId)?.name || branchId;
+      downloadAdminReportPdf({
+        brand: data.brand,
+        branchScopeLabel: selectedBranch,
+        analytics: data.analytics,
+        payments: data.payments,
+      });
+      notify('Executive USD PDF report downloaded.');
+    } catch (err) {
+      notify((err as Error).message || 'Unable to generate PDF report.');
+    }
+  }
+
   async function handleSavePlanPrice(planId: string) {
     const val = Number(planPrices[planId]);
     if (!Number.isFinite(val) || val <= 0) return;
@@ -385,15 +408,15 @@ export function AdminDashboard({
           <button
             type="button"
             onClick={handleExportCsv}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#111315] text-white rounded-lg hover:bg-[#202428] whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium bg-[#111315] text-white rounded-lg hover:bg-[#202428] whitespace-nowrap shrink-0"
           >
             <Download className="w-3.5 h-3.5" />
             <span>CSV</span>
           </button>
           <button
             type="button"
-            onClick={() => window.print()}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-neutral-300 rounded-lg hover:bg-neutral-100 whitespace-nowrap shrink-0"
+            onClick={handleExportPdf}
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium border border-neutral-300 rounded-lg hover:bg-neutral-100 whitespace-nowrap shrink-0"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>PDF</span>

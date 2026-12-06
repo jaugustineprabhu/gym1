@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowLeft, LogOut, Menu, X } from 'lucide-react';
+import { downloadStaticPdf } from '../lib/pdfExport';
 import type { UserProfile, UserRole } from '../shared/types';
 
 export interface WorkspaceNavItem {
@@ -126,6 +127,14 @@ export function WorkspaceShell({
 
           <button
             type="button"
+            onClick={() => void downloadStaticPdf('/FITNEX_PRO_Documentation.pdf', 'FITNEX_PRO_Documentation.pdf')}
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-[#C6FF45] bg-[#202428] hover:bg-[#2a3036] rounded-lg transition-colors"
+          >
+            <span>System Docs (PDF)</span>
+          </button>
+
+          <button
+            type="button"
             onClick={onBackToWebsite}
             className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-neutral-200 bg-[#202428] hover:bg-[#2a3036] rounded-lg transition-colors"
           >
@@ -201,6 +210,13 @@ export function WorkspaceShell({
                   <option value="MEMBER">Member Portal</option>
                 </select>
               </div>
+              <button
+                type="button"
+                onClick={() => void downloadStaticPdf('/FITNEX_PRO_Documentation.pdf', 'FITNEX_PRO_Documentation.pdf')}
+                className="w-full block text-center py-2 text-xs font-medium bg-[#202428] rounded-lg text-[#C6FF45]"
+              >
+                Download System Docs (PDF)
+              </button>
               <button
                 type="button"
                 onClick={onBackToWebsite}
